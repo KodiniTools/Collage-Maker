@@ -42,6 +42,9 @@
   } = useCollageExport()
   const { isOpen: showFilenameDialog, filename: customFilename, resultingFilename } = filenamePrompt
 
+  // Exportierbar ist auch eine Collage, die nur aus Texten besteht.
+  const isEmpty = computed(() => collage.images.length === 0 && collage.texts.length === 0)
+
   // UiSelect arbeitet mit string; der Proxy hält den Union-Typ im State.
   const formatModel = computed({
     get: () => exportFormat.value as string,
@@ -79,7 +82,7 @@
         <UiButton
           variant="secondary"
           block
-          :disabled="collage.images.length === 0 || isGeneratingPreview"
+          :disabled="isEmpty || isGeneratingPreview"
           @click="generatePreview"
         >
           <template #icon>
@@ -100,12 +103,7 @@
           {{ t('export.preview') }}
         </UiButton>
 
-        <UiButton
-          variant="primary"
-          block
-          :disabled="collage.images.length === 0 || isExporting"
-          @click="startExport"
-        >
+        <UiButton variant="primary" block :disabled="isEmpty || isExporting" @click="startExport">
           <template v-if="isExporting" #icon>
             <LoadingSpinner />
           </template>
@@ -117,7 +115,7 @@
             v-if="canShare"
             variant="secondary"
             class="flex-1"
-            :disabled="collage.images.length === 0 || isSharing"
+            :disabled="isEmpty || isSharing"
             @click="shareCollage"
           >
             <template #icon>
@@ -136,7 +134,7 @@
             v-if="canCopy"
             variant="secondary"
             class="flex-1"
-            :disabled="collage.images.length === 0 || isCopying"
+            :disabled="isEmpty || isCopying"
             @click="copyCollage"
           >
             <template #icon>
@@ -153,12 +151,7 @@
           </UiButton>
         </div>
 
-        <UiButton
-          variant="secondary"
-          block
-          :disabled="collage.images.length === 0 || isPrinting"
-          @click="printCollage"
-        >
+        <UiButton variant="secondary" block :disabled="isEmpty || isPrinting" @click="printCollage">
           <template #icon>
             <LoadingSpinner v-if="isPrinting" />
             <svg v-else fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
@@ -172,12 +165,7 @@
           {{ t('export.print') }}
         </UiButton>
 
-        <UiButton
-          variant="danger"
-          block
-          :disabled="collage.images.length === 0"
-          @click="collage.clearCollage"
-        >
+        <UiButton variant="danger" block :disabled="isEmpty" @click="collage.clearCollage">
           {{ t('controls.clear') }}
         </UiButton>
       </div>

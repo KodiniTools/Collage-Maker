@@ -51,7 +51,7 @@
             id: 'text',
             title: '4. Text-Funktionen',
             content: [
-              'Textelemente mit <strong>Strg+T</strong> hinzufügen – unbegrenzt viele Elemente möglich.',
+              'Textelemente mit der Taste <strong>T</strong> hinzufügen – unbegrenzt viele Elemente möglich.',
               '19 Schriftarten: 8 System-Schriftarten (Arial, Georgia, Times, …) und 11 exklusive Designer-Schriften (Alpino, Author, ClashDisplay, Satoshi, …) mit je bis zu 8 Schriftstärken plus Kursiv-Varianten.',
               '<strong>Text-Schatten</strong>, <strong>Text-Kontur</strong> (Stroke, 1–10 px, beliebige Farbe), Buchstabenabstand (±20 px), Drehung und Ebenenverwaltung.',
               'Alle Text-Slider (Schriftgröße, Buchstabenabstand, Schatten, Stroke) besitzen einen ↺-Reset-Button.',
@@ -61,7 +61,7 @@
             id: 'canvas',
             title: '5. Leinwand & Hintergrund',
             content: [
-              '<strong>Leinwandgröße</strong> frei wählbar (400–8000 px) oder vordefinierte Formate: Instagram Post (1080×1080), Instagram Story (1080×1920), Facebook Cover (820×312), YouTube Thumbnail (1280×720) und mehr.',
+              '<strong>Leinwandgröße</strong> frei wählbar (10–8000 px) oder vordefinierte Formate: Instagram Post (1080×1080), Instagram Story (1080×1920), Facebook Cover (820×312), YouTube Thumbnail (1280×720) und mehr.',
               '<strong>Hintergrundfarbe</strong> per Farbwähler oder Hex-Code. Alternativ ein <strong>Hintergrundbild</strong> mit 4 Anpassungsmodi: Cover, Contain, Stretch, Tile – plus eigene Filter (Helligkeit, Kontrast, Sättigung, Unschärfe) und Deckkraft.',
               '<strong>Hilfslinien-Raster</strong> (ein/aus, Größe anpassbar) und automatische Ausrichtungshilfen. Das Raster erscheint nicht im exportierten Bild.',
             ],
@@ -88,7 +88,7 @@
             title: '8. Tastaturkürzel',
             content: [
               '<strong>Strg+Z / Y</strong> – Rückgängig / Wiederholen &nbsp;|&nbsp; <strong>Strg+A</strong> – Alles auswählen &nbsp;|&nbsp; <strong>Entf</strong> – Löschen',
-              '<strong>Strg+D</strong> – Duplizieren &nbsp;|&nbsp; <strong>Strg+T</strong> – Text hinzufügen &nbsp;|&nbsp; <strong>Strg+Shift+←/→</strong> – 15° drehen',
+              '<strong>Strg+D</strong> – Duplizieren &nbsp;|&nbsp; <strong>T</strong> – Text hinzufügen &nbsp;|&nbsp; <strong>Strg+Shift+←/→</strong> – 15° drehen',
               '<strong>Shift+?</strong> – Vollständige Liste aller Tastaturkürzel anzeigen',
             ],
           },
@@ -137,7 +137,7 @@
             id: 'text',
             title: '4. Text Features',
             content: [
-              'Add text elements with <strong>Ctrl+T</strong> – unlimited elements supported.',
+              'Add text elements with the <strong>T</strong> key – unlimited elements supported.',
               '19 fonts: 8 system fonts (Arial, Georgia, Times, …) and 11 exclusive designer fonts (Alpino, Author, ClashDisplay, Satoshi, …) with up to 8 weights plus italic variants.',
               '<strong>Text shadow</strong>, <strong>text stroke</strong> (1–10 px, any colour), letter spacing (±20 px), rotation and layer management.',
               'All text sliders (font size, letter spacing, shadow, stroke) include a ↺ reset button.',
@@ -147,7 +147,7 @@
             id: 'canvas',
             title: '5. Canvas & Background',
             content: [
-              'Freely adjustable <strong>canvas size</strong> (400–8000 px) or predefined formats: Instagram Post (1080×1080), Instagram Story (1080×1920), Facebook Cover (820×312), YouTube Thumbnail (1280×720) and more.',
+              'Freely adjustable <strong>canvas size</strong> (10–8000 px) or predefined formats: Instagram Post (1080×1080), Instagram Story (1080×1920), Facebook Cover (820×312), YouTube Thumbnail (1280×720) and more.',
               '<strong>Background colour</strong> via colour picker or hex code. Alternatively a <strong>background image</strong> with 4 fitting modes: Cover, Contain, Stretch, Tile – plus dedicated filters (brightness, contrast, saturation, blur) and opacity.',
               '<strong>Guide grid</strong> (on/off, adjustable size) and automatic alignment guides. The grid does not appear in the exported image.',
             ],
@@ -174,7 +174,7 @@
             title: '8. Keyboard Shortcuts',
             content: [
               '<strong>Ctrl+Z / Y</strong> – Undo / Redo &nbsp;|&nbsp; <strong>Ctrl+A</strong> – Select All &nbsp;|&nbsp; <strong>Del</strong> – Delete',
-              '<strong>Ctrl+D</strong> – Duplicate &nbsp;|&nbsp; <strong>Ctrl+T</strong> – Add Text &nbsp;|&nbsp; <strong>Ctrl+Shift+←/→</strong> – Rotate 15°',
+              '<strong>Ctrl+D</strong> – Duplicate &nbsp;|&nbsp; <strong>T</strong> – Add Text &nbsp;|&nbsp; <strong>Ctrl+Shift+←/→</strong> – Rotate 15°',
               '<strong>Shift+?</strong> – Show the full list of all keyboard shortcuts',
             ],
           },

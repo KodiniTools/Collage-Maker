@@ -1,24 +1,17 @@
 <script setup lang="ts">
-  import { ref, watch, useTemplateRef } from 'vue'
-  import { useCollageStore } from '@/stores/collage'
-  import { useToastStore } from '@/stores/toast'
+  import { ref, useTemplateRef } from 'vue'
   import { useI18n } from 'vue-i18n'
   import { UiButton, UiPanel, UiSwitch } from '@/components/ui'
-  import { compressImages, copyImagesInMemory } from '@/utils/imageCompression'
+  import { useImageImport } from '@/composables/useImageImport'
   import LoadingSpinner from '@/components/LoadingSpinner.vue'
 
-  const collage = useCollageStore()
-  const toast = useToastStore()
   const { t } = useI18n()
 
   const isDragging = ref(false)
-  const isProcessing = ref(false)
 
-  // Originalauflösung beibehalten (überspringt die Upload-Optimierung).
-  // Als Präferenz im localStorage gespeichert.
-  const KEEP_ORIGINAL_KEY = 'collage:keepOriginalResolution'
-  const keepOriginal = ref(localStorage.getItem(KEEP_ORIGINAL_KEY) === '1')
-  watch(keepOriginal, (v) => localStorage.setItem(KEEP_ORIGINAL_KEY, v ? '1' : '0'))
+  // Prüfen, Optimieren und Hinzufügen teilen sich Upload, Strg+V und das
+  // Ablegen auf der Leinwand (inkl. „Originalauflösung beibehalten“).
+  const { importFiles, isProcessing, keepOriginal } = useImageImport()
   const fileInput = useTemplateRef<HTMLInputElement>('fileInput')
   const folderInput = useTemplateRef<HTMLInputElement>('folderInput')
 
@@ -85,25 +78,8 @@
     target.value = ''
   }
 
-  async function processFiles(files: File[]) {
-    const validFiles = files.filter((file) => {
-      return file.type.startsWith('image/') && file.size <= 50 * 1024 * 1024
-    })
-
-    if (validFiles.length > 0) {
-      isProcessing.value = true
-      try {
-        const processedFiles = keepOriginal.value
-          ? await copyImagesInMemory(validFiles)
-          : await compressImages(validFiles)
-        collage.addImages(processedFiles)
-        toast.notify('toast.uploadSuccess', t('toast.uploadSuccess', { count: validFiles.length }))
-      } catch {
-        toast.error(t('toast.uploadError'))
-      } finally {
-        isProcessing.value = false
-      }
-    }
+  function processFiles(files: File[]) {
+    void importFiles(files)
   }
 </script>
 

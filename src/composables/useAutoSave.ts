@@ -46,6 +46,14 @@ export function relinkGalleryInstances(images: SavedImage[]): void {
   }
 }
 
+/**
+ * Signatur aller speicherrelevanten Eigenschaften von Bildern und Texten.
+ * Ändert sie sich, ist eine neue automatische Sicherung fällig.
+ */
+export function contentSignature(images: readonly CollageImage[], texts: readonly CollageText[]) {
+  return JSON.stringify([images.map(({ file: _file, ...rest }) => rest), texts])
+}
+
 export function useAutoSave() {
   const collage = useCollageStore()
   const isRestoring = ref(false)
@@ -424,12 +432,12 @@ export function useAutoSave() {
       }
     )
 
-    // Zusätzlicher Watcher für tiefe Änderungen an einzelnen Bildern/Texten
+    // Zusätzlicher Watcher für tiefe Änderungen an einzelnen Bildern/Texten:
+    // neben Position/Größe/Drehung auch Filter, Effekte, Rahmen, Zuschnitt,
+    // Ebenenreihenfolge sowie Inhalt und Gestaltung der Texte. (File-Objekte
+    // sind nicht serialisierbar und für die Erkennung unerheblich.)
     watch(
-      () =>
-        collage.images
-          .map((img) => `${img.id}-${img.x}-${img.y}-${img.width}-${img.height}-${img.rotation}`)
-          .join(','),
+      () => contentSignature(collage.images, collage.texts),
       () => {
         if (!isRestoring.value) {
           scheduleSave()

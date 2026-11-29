@@ -10,6 +10,8 @@ export interface KeyboardShortcut {
   descriptionKey: string
   category: 'selection' | 'editing' | 'navigation' | 'canvas' | 'general'
   displayOnly?: boolean
+  /** Nur auslösen (und die Taste abfangen), wenn die Bedingung erfüllt ist. */
+  when?: () => boolean
   action: () => void
 }
 
@@ -89,19 +91,33 @@ export function useKeyboardShortcuts() {
         }
       },
     },
+    // Bild↑/Bild↓ zusätzlich zu ] und [: Die Klammern liegen auf deutschen
+    // Tastaturen auf AltGr und sind dort als Kürzel nicht erreichbar.
     {
-      key: ']',
+      key: [']', 'PageUp'],
       description: 'Bring to front',
       descriptionKey: 'shortcuts.bringToFront',
       category: 'editing',
+      when: () => collage.selectedImageIds.length > 0,
       action: () => collage.bringSelectedToFront(),
     },
     {
-      key: '[',
+      key: ['[', 'PageDown'],
       description: 'Send to back',
       descriptionKey: 'shortcuts.sendToBack',
       category: 'editing',
+      when: () => collage.selectedImageIds.length > 0,
       action: () => collage.sendSelectedToBack(),
+    },
+    // T ohne Strg: Strg+T ist in Browsern fest für „Neuer Tab“ belegt und
+    // erreicht die Seite nicht. Strg+T bleibt für Umgebungen registriert, die
+    // es durchlassen, wird in der Übersicht aber nicht mehr angezeigt.
+    {
+      key: 't',
+      description: 'Add new text',
+      descriptionKey: 'shortcuts.addText',
+      category: 'editing',
+      action: () => collage.addText(),
     },
     {
       key: 't',
@@ -313,6 +329,7 @@ export function useKeyboardShortcuts() {
     // Finde passendes Shortcut
     const matchingShortcut = shortcuts.find((shortcut) => {
       if (shortcut.displayOnly) return false
+      if (shortcut.when && !shortcut.when()) return false
       const keys = Array.isArray(shortcut.key) ? shortcut.key : [shortcut.key]
       const keyMatch = keys.some((k) => e.key.toLowerCase() === k.toLowerCase() || e.key === k)
       const ctrlMatch = !!shortcut.ctrl === (e.ctrlKey || e.metaKey)
@@ -375,6 +392,10 @@ export function useKeyboardShortcuts() {
         return '⌫'
       case 'Escape':
         return 'Esc'
+      case 'PageUp':
+        return 'PgUp'
+      case 'PageDown':
+        return 'PgDn'
       case ' ':
         return 'Space'
       default:

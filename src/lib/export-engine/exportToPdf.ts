@@ -1,17 +1,39 @@
 export interface PdfOptions {
   canvas: HTMLCanvasElement
   filename?: string
+  /** 0–1. Unter 1: JPEG in dieser Qualität; 1 oder ohne Angabe: verlustfreies PNG. */
   quality?: number
 }
 
 // Pixel → mm bei 96 DPI (Standard-Bildschirmauflösung)
 const PX_TO_MM = 25.4 / 96
 
-export async function exportToPdf({
-  canvas,
-  filename,
-  quality: _quality = 0.95,
-}: PdfOptions): Promise<void> {
+/**
+ * Bilddaten für das PDF: unter 100 % Qualität als JPEG (kleinere Datei),
+ * sonst – oder ohne Angabe – verlustfrei als PNG. JPEG kennt keine
+ * Transparenz, deshalb wird vorher auf Weiß (Papierfarbe) abgeflacht, damit
+ * z. B. runde Leinwandecken nicht schwarz werden.
+ */
+function pdfImageData(
+  canvas: HTMLCanvasElement,
+  quality: number | undefined
+): { data: string; format: 'PNG' | 'JPEG' } {
+  if (quality !== undefined && quality < 1) {
+    const flat = document.createElement('canvas')
+    flat.width = canvas.width
+    flat.height = canvas.height
+    const ctx = flat.getContext('2d')
+    if (ctx) {
+      ctx.fillStyle = '#ffffff'
+      ctx.fillRect(0, 0, flat.width, flat.height)
+      ctx.drawImage(canvas, 0, 0)
+      return { data: flat.toDataURL('image/jpeg', quality), format: 'JPEG' }
+    }
+  }
+  return { data: canvas.toDataURL('image/png'), format: 'PNG' }
+}
+
+export async function exportToPdf({ canvas, filename, quality }: PdfOptions): Promise<void> {
   const widthPx = canvas.width
   const heightPx = canvas.height
   const widthMm = widthPx * PX_TO_MM
@@ -29,9 +51,9 @@ export async function exportToPdf({
     format: [widthMm, heightMm],
   })
 
-  // PNG für verlustfreie Qualität; SLOW = höchste jsPDF-Bildqualität
-  const imgData = canvas.toDataURL('image/png')
-  pdf.addImage(imgData, 'PNG', 0, 0, widthMm, heightMm, undefined, 'SLOW')
+  // SLOW = beste (verlustfreie) Kompression des PNG-Datenstroms in jsPDF
+  const { data, format } = pdfImageData(canvas, quality)
+  pdf.addImage(data, format, 0, 0, widthMm, heightMm, undefined, 'SLOW')
 
   pdf.save(filename ?? `collage-${Date.now()}.pdf`)
 }

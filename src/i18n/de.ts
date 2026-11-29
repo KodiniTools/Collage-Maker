@@ -254,7 +254,7 @@ const de = {
       {
         question: 'Gibt es Tastaturkürzel?',
         answer:
-          'Ja! Drücke Shift+? um alle verfügbaren Tastaturkürzel anzuzeigen. Dazu gehören Strg+Z (Rückgängig), Strg+Y (Wiederherstellen), Strg+A (Alle auswählen), Strg+D (Duplizieren), Strg+T (Text hinzufügen) und viele mehr.',
+          'Ja! Drücke Shift+? um alle verfügbaren Tastaturkürzel anzuzeigen. Dazu gehören Strg+Z (Rückgängig), Strg+Y (Wiederherstellen), Strg+A (Alle auswählen), Strg+D (Duplizieren), T (Text hinzufügen) und viele mehr.',
         category: 'technical',
       },
       {
@@ -537,6 +537,9 @@ const de = {
     hint: 'Das Raster ist nur zur Orientierung und wird beim Export nicht mitgespeichert',
   },
   text: {
+    defaultContent: 'Neuer Text',
+    systemFonts: 'Systemschriften',
+    customFonts: 'Weitere Schriften',
     title: 'Text',
     addText: 'Text hinzufügen',
     empty: 'Keine Texte hinzugefügt',
@@ -693,6 +696,8 @@ const de = {
     sendToBack: 'Nach hinten',
   },
   toast: {
+    filesSkipped:
+      '{count} Datei(en) übersprungen: kein Bild, größer als 50 MB oder ein Format, das Ihr Browser nicht anzeigen kann (z. B. HEIC)',
     uploadSuccess: '{count} Bild(er) erfolgreich hochgeladen',
     uploadError: 'Fehler beim Verarbeiten der Bilder',
     exportSuccess: 'Collage erfolgreich exportiert',

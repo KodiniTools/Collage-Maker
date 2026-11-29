@@ -251,7 +251,7 @@ const en: LocaleMessages = {
       {
         question: 'Are there keyboard shortcuts?',
         answer:
-          'Yes! Press Shift+? to display all available keyboard shortcuts. These include Ctrl+Z (Undo), Ctrl+Y (Redo), Ctrl+A (Select all), Ctrl+D (Duplicate), Ctrl+T (Add text) and many more.',
+          'Yes! Press Shift+? to display all available keyboard shortcuts. These include Ctrl+Z (Undo), Ctrl+Y (Redo), Ctrl+A (Select all), Ctrl+D (Duplicate), T (Add text) and many more.',
         category: 'technical',
       },
       {
@@ -533,6 +533,9 @@ const en: LocaleMessages = {
     hint: 'The grid is for guidance only and will not be included in the exported image',
   },
   text: {
+    defaultContent: 'New text',
+    systemFonts: 'System fonts',
+    customFonts: 'More fonts',
     title: 'Text',
     addText: 'Add Text',
     empty: 'No texts added',
@@ -689,6 +692,8 @@ const en: LocaleMessages = {
     sendToBack: 'Send backward',
   },
   toast: {
+    filesSkipped:
+      '{count} file(s) skipped: not an image, larger than 50 MB or a format your browser cannot display (e.g. HEIC)',
     uploadSuccess: '{count} image(s) uploaded successfully',
     uploadError: 'Error processing images',
     exportSuccess: 'Collage exported successfully',
