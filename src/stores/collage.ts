@@ -429,7 +429,9 @@ export const useCollageStore = defineStore('collage', () => {
     isBackgroundSelected.value = false
     // Hintergrundbild auch zurücksetzen
     settings.value.backgroundImage = createDefaultBackgroundImage()
-    notify('toast.collageCleared')
+    // Ohne Rückfrage, aber mit „Rückgängig“-Schaltfläche (wie beim Löschen
+    // einzelner Bilder), damit ein versehentlicher Klick keine Arbeit kostet.
+    showUndoToast('toast.collageCleared')
   }
 
   function updateSettings(updates: Partial<CollageSettings>) {

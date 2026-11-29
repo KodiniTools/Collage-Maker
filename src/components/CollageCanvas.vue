@@ -6,10 +6,12 @@
   import { useAlignmentGuides } from '@/composables/useAlignmentGuides'
   import { useCanvasRenderer } from '@/composables/useCanvasRenderer'
   import { useDragResize } from '@/composables/useDragResize'
+  import { useImageImport } from '@/composables/useImageImport'
   import QuickActionToolbar from '@/components/QuickActionToolbar.vue'
   import { UiButton, UiIconButton } from '@/components/ui'
 
   const { t } = useI18n()
+  const { importFiles } = useImageImport()
   const collage = useCollageStore()
   const canvas = ref<HTMLCanvasElement | null>(null)
   const container = ref<HTMLDivElement | null>(null)
@@ -74,7 +76,7 @@
     previewUrl.value = null
   }
 
-  // Drag-Drop Funktionalität für Bilder aus der Galerie
+  // Drag-Drop: Bilder aus der Galerie oder Dateien vom Gerät
   function handleDragOver(e: DragEvent) {
     e.preventDefault()
     if (e.dataTransfer) {
@@ -88,7 +90,13 @@
     if (!canvas.value || !e.dataTransfer) return
 
     const imageId = e.dataTransfer.getData('imageId')
-    if (!imageId) return
+    if (!imageId) {
+      // Dateien vom Gerät direkt auf die Leinwand gezogen: wie ein Upload
+      // behandeln (gleiche Prüfung, Optimierung und Rückmeldung).
+      const files = Array.from(e.dataTransfer.files ?? [])
+      if (files.length > 0) void importFiles(files)
+      return
+    }
 
     // Berechne die Drop-Position relativ zum Canvas (mit Auto-Fit-Zoom)
     const rect = canvas.value.getBoundingClientRect()

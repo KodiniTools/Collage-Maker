@@ -1,12 +1,7 @@
-import { useCollageStore } from '@/stores/collage'
-import { useToastStore } from '@/stores/toast'
-import { useI18n } from 'vue-i18n'
-import { compressImages } from '@/utils/imageCompression'
+import { useImageImport } from '@/composables/useImageImport'
 
 export function useClipboardPaste() {
-  const collage = useCollageStore()
-  const toast = useToastStore()
-  const { t } = useI18n()
+  const { importFiles } = useImageImport()
 
   async function handlePaste(e: ClipboardEvent) {
     const target = e.target as HTMLElement
@@ -30,13 +25,9 @@ export function useClipboardPaste() {
 
     e.preventDefault()
 
-    try {
-      const compressed = await compressImages(imageFiles)
-      collage.addImages(compressed)
-      toast.notify('toast.pasteSuccess', t('toast.pasteSuccess', { count: imageFiles.length }))
-    } catch {
-      toast.error(t('toast.uploadError'))
-    }
+    // Gleicher Weg wie der Upload: beachtet „Originalauflösung beibehalten“
+    // und meldet nicht darstellbare Bilder.
+    await importFiles(imageFiles, 'toast.pasteSuccess')
   }
 
   function setupClipboardListener() {

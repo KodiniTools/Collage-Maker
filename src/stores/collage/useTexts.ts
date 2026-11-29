@@ -1,4 +1,5 @@
 import type { CollageText } from '@/types'
+import { i18n } from '@/i18n'
 import type { CollageContext } from './context'
 
 /** Text-Ebenen: Anlegen, Entfernen, Auswählen, Drehen und Stapelreihenfolge. */
@@ -21,12 +22,14 @@ export function useTexts(ctx: CollageContext) {
     )
   }
 
-  function addText(text: string = 'Neuer Text') {
+  /** @param text Startinhalt; ohne Angabe der Platzhalter in der Sprache der Oberfläche. */
+  function addText(text?: string) {
     ctx.saveStateForUndo()
+    const content = text ?? i18n.global.t('text.defaultContent')
 
     const newText: CollageText = {
       id: crypto.randomUUID(),
-      text,
+      text: content,
       x: settings.value.width / 2 - 100,
       y: settings.value.height / 2,
       fontSize: 48,

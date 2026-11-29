@@ -48,7 +48,10 @@ export function computeLayout(
   // Grid-basierte Layouts (bestehend)
   if (layout === 'grid-2x2' || layout === 'grid-3x3' || layout === 'grid-2x3') {
     const cols = layout === 'grid-2x2' ? 2 : layout === 'grid-3x3' ? 3 : 2
-    const rows = layout === 'grid-2x2' ? 2 : layout === 'grid-3x3' ? 3 : 3
+    const baseRows = layout === 'grid-2x2' ? 2 : layout === 'grid-3x3' ? 3 : 3
+    // Mehr Bilder als Felder: zusätzliche Zeilen anlegen, damit alle Bilder
+    // innerhalb der Leinwand bleiben (statt unterhalb herauszulaufen).
+    const rows = Math.max(baseRows, Math.ceil(images.length / cols))
 
     const cellWidth = w / cols
     const cellHeight = h / rows
@@ -260,18 +263,24 @@ export function computeLayout(
     // Vordefinierte Höhenvariationen für visuelles Interesse
     const heightVariations = [0.35, 0.45, 0.4, 0.5, 0.35, 0.45, 0.4, 0.3, 0.45]
 
-    images.forEach((img, index) => {
-      // Finde die kürzeste Spalte
+    // 1. Durchlauf: Zellen den jeweils kürzesten Spalten zuweisen
+    const cells = images.map((_img, index) => {
       const minHeight = Math.min(...colHeights)
       const col = colHeights.indexOf(minHeight)
-
-      // Berechne die Höhe für dieses Bild
       const cellHeight = h * heightVariations[index % heightVariations.length]
-
-      fitImage(img, col * colWidth, colHeights[col], colWidth, cellHeight)
-
-      // Update Spalten-Höhe
+      const cell = { col, y: colHeights[col], height: cellHeight }
       colHeights[col] += cellHeight
+      return cell
+    })
+
+    // 2. Durchlauf: Ist die höchste Spalte höher als die Leinwand, alle Zellen
+    // gleichmäßig stauchen, damit kein Bild unten herausläuft.
+    const tallest = Math.max(...colHeights)
+    const scale = tallest > h ? h / tallest : 1
+
+    images.forEach((img, index) => {
+      const cell = cells[index]
+      fitImage(img, cell.col * colWidth, cell.y * scale, colWidth, cell.height * scale)
     })
   }
 }

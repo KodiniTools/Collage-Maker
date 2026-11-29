@@ -54,6 +54,28 @@ export function useTemplateIO(ctx: CollageContext) {
       }
     })
 
+    // Hintergrundbild ebenfalls einbetten: Eine blob:-Adresse ist nach dem
+    // Neuladen ungültig. Stammt es aus der Galerie, ist es oben schon
+    // eingebettet und teilt sich die Data-URL mit dem Galerie-Bild.
+    const backgroundUrl = settings.value.backgroundImage.url
+    let embeddedBackgroundUrl: string | null = backgroundUrl
+    if (backgroundUrl && !backgroundUrl.startsWith('data:')) {
+      embeddedBackgroundUrl = dataUrlByUrl.get(backgroundUrl) ?? null
+      if (!embeddedBackgroundUrl) {
+        try {
+          embeddedBackgroundUrl = await urlToCompressedDataUrl(
+            backgroundUrl,
+            maxImagePx,
+            jpegQuality,
+            false
+          )
+        } catch (error) {
+          console.warn('Could not embed template background image:', error)
+          embeddedBackgroundUrl = null
+        }
+      }
+    }
+
     return {
       id: `template-user-${Date.now()}`,
       name,
@@ -62,7 +84,11 @@ export function useTemplateIO(ctx: CollageContext) {
       category: 'user' as const,
       createdAt: Date.now(),
       collageState: {
-        settings: { ...settings.value },
+        settings: {
+          ...settings.value,
+          border: { ...settings.value.border },
+          backgroundImage: { ...settings.value.backgroundImage, url: embeddedBackgroundUrl },
+        },
         layout: settings.value.layout,
         images: embeddedImages,
         texts: texts.value.map((txt) => ({ ...txt })),

@@ -82,12 +82,12 @@
         class="w-full px-3 py-2 border border-line-strong rounded-sm bg-surface-1 text-sm focus-visible:outline-none focus-visible:shadow-focus"
         @change="updateFontFamily(selectedFontFamily)"
       >
-        <optgroup label="System Fonts">
+        <optgroup :label="t('text.systemFonts')">
           <option v-for="font in systemFonts" :key="font" :value="font">
             {{ font }}
           </option>
         </optgroup>
-        <optgroup v-if="availableFonts.length > 0" label="Custom Fonts">
+        <optgroup v-if="availableFonts.length > 0" :label="t('text.customFonts')">
           <option
             v-for="font in availableFonts"
             :key="font"
