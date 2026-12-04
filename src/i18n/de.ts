@@ -6,7 +6,7 @@
 const de = {
   seo: {
     landing: {
-      title: 'Fotocollage erstellen – kostenlos & ohne Anmeldung | KodiniTools',
+      title: 'Fotocollage erstellen – kostenlos, ohne Anmeldung | KodiniTools',
       description:
         'Fotocollage erstellen ohne Anmeldung, App und Wasserzeichen: 14 Layouts, Bildbearbeitung und Texte direkt im Browser. Ihre Bilder bleiben auf Ihrem Gerät.',
     },

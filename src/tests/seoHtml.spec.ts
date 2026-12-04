@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'fs'
 import { resolve } from 'path'
-import { escapeHtml, localizeIndexHtml } from '@/config/seoHtml'
+import { escapeHtml, GUIDE_H1, localizeIndexHtml, pageH1, STATIC_SUBPAGES } from '@/config/seoHtml'
+import de from '@/i18n/de'
 import en from '@/i18n/en'
 
 const indexHtml = readFileSync(resolve(__dirname, '../../index.html'), 'utf8')
@@ -11,6 +12,7 @@ const english = () =>
     locale: 'en',
     title: en.seo.landing.title,
     description: en.seo.landing.description,
+    h1: pageH1(en, 'landing', 'en'),
   })
 
 function metaContent(html: string, attr: 'name' | 'property', key: string): string | undefined {
@@ -51,7 +53,7 @@ describe('localizeIndexHtml (index.en.html)', () => {
       '<link rel="alternate" hreflang="en" href="https://kodinitools.com/collagemaker/?lang=en" />',
       '<link rel="alternate" hreflang="x-default" href="https://kodinitools.com/collagemaker/" />',
       '<!--#include virtual="/partials/nav.html" -->',
-      '<div id="app"></div>',
+      '<div id="app"><h1>Photo Collage Maker – Free Online</h1></div>',
       '<script type="module" src="/src/main.ts"></script>',
     ]) {
       expect(html).toContain(line)
@@ -121,5 +123,63 @@ describe('Unterseiten (STATIC_SUBPAGES)', () => {
       }
     }
     expect(titles.size).toBe(STATIC_SUBPAGES.length * 2)
+  })
+})
+
+describe('H1 im Roh-HTML', () => {
+  const h1s = (html: string) => [...html.matchAll(/<h1>([^<]*)<\/h1>/g)].map((m) => m[1])
+
+  it('index.html trägt die deutsche Start-H1 und stimmt mit dem Wörterbuch überein', () => {
+    expect(h1s(indexHtml)).toEqual([escapeHtml(pageH1(de, 'landing', 'de'))])
+    expect(indexHtml).toContain('<div id="app"><h1>')
+  })
+
+  it('jede Sprachvariante hat genau eine passende H1', () => {
+    const variants = [
+      { locale: 'en' as const, seo: 'landing' as const, dict: en, title: en.seo.landing },
+      ...STATIC_SUBPAGES.flatMap((p) =>
+        (['de', 'en'] as const).map((locale) => {
+          const dict = locale === 'de' ? de : en
+          return { locale, seo: p.seo, dict, title: dict.seo[p.seo], path: p.path }
+        })
+      ),
+    ]
+    for (const v of variants) {
+      const html = localizeIndexHtml(indexHtml, {
+        locale: v.locale,
+        title: v.title.title,
+        description: v.title.description,
+        path: 'path' in v ? v.path : undefined,
+        h1: pageH1(v.dict, v.seo, v.locale),
+      })
+      expect(h1s(html), `${v.locale}/${v.seo}`).toEqual([
+        escapeHtml(pageH1(v.dict, v.seo, v.locale)),
+      ])
+    }
+  })
+
+  it('H1-Texte entsprechen den Vue-Seiten (Wörterbuch bzw. GuidePage.vue)', () => {
+    const guide = readFileSync(resolve(__dirname, '../pages/GuidePage.vue'), 'utf8')
+    expect(guide).toContain(`title: '${GUIDE_H1.de}'`)
+    expect(guide).toContain(`title: '${GUIDE_H1.en}'`)
+    expect(pageH1(de, 'faq', 'de')).toBe(de.faqPage.title)
+  })
+
+  it('Container mit fremdem Inhalt oder fehlend bricht ab', () => {
+    const input = { locale: 'en', title: 't', description: 'd', h1: 'H' }
+    expect(() =>
+      localizeIndexHtml(indexHtml.replace('<div id="app">', '<div id="app"><p>x</p>'), input)
+    ).toThrow(/app container/)
+    expect(() => localizeIndexHtml(indexHtml.replace('id="app"', 'id="x"'), input)).toThrow(
+      /app container/
+    )
+  })
+
+  it('alle Titel halten höchstens 65 Zeichen (escaped)', () => {
+    for (const dict of [de, en]) {
+      for (const seo of Object.values(dict.seo)) {
+        expect(escapeHtml(seo.title).length, seo.title).toBeLessThanOrEqual(65)
+      }
+    }
   })
 })
