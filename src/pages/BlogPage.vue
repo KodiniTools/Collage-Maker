@@ -55,7 +55,7 @@
             <div class="aspect-video overflow-hidden bg-surface-2 border-b border-line">
               <img
                 :src="article.image"
-                alt=""
+                :alt="article.title"
                 width="640"
                 height="360"
                 loading="lazy"

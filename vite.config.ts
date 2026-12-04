@@ -3,7 +3,7 @@ import { configDefaults } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
 import path from 'path'
 import { readFileSync, writeFileSync } from 'fs'
-import { localizeIndexHtml, STATIC_SUBPAGES } from './src/config/seoHtml'
+import { localizeIndexHtml, pageH1, STATIC_SUBPAGES } from './src/config/seoHtml'
 import de from './src/i18n/de'
 import en from './src/i18n/en'
 
@@ -27,6 +27,7 @@ function englishIndexHtml(): Plugin {
         locale: 'en',
         title: en.seo.landing.title,
         description: en.seo.landing.description,
+        h1: pageH1(en, 'landing', 'en'),
       })
       writeFileSync(path.join(outDir, 'index.en.html'), html)
       for (const page of STATIC_SUBPAGES) {
@@ -42,6 +43,7 @@ function englishIndexHtml(): Plugin {
               title: text.title,
               description: text.description,
               path: page.path,
+              h1: pageH1(dict, page.seo, locale),
             })
           )
         }
