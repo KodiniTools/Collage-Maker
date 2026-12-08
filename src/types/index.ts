@@ -166,6 +166,9 @@ export interface CollageSettings {
   border: CanvasBorderSettings
   // Eckenradius der Leinwand in px (0 = eckig, wird mitexportiert)
   cornerRadius: number
+  // Abstand zwischen den Bildern eines Layouts in px (horizontal/vertikal)
+  imageGapX: number
+  imageGapY: number
 }
 
 export type Theme = 'light' | 'dark'

@@ -9,7 +9,7 @@ import type {
   BackgroundImageSettings,
   CanvasBorderSettings,
 } from '@/types'
-import { computeLayout } from '@/lib/layouts'
+import { computeLayout, DEFAULT_IMAGE_GAP } from '@/lib/layouts'
 import { useHistoryStore } from '@/stores/history'
 import { useToastStore } from '@/stores/toast'
 import { UNDO_DEBOUNCE_MS } from '@/config/constants'
@@ -407,7 +407,10 @@ export const useCollageStore = defineStore('collage', () => {
     settings.value.layout = layout
     if (layout !== 'freestyle') {
       const canvasImages = images.value.filter((img) => img.isGalleryTemplate !== true)
-      computeLayout(layout, canvasImages, settings.value.width, settings.value.height)
+      computeLayout(layout, canvasImages, settings.value.width, settings.value.height, {
+        x: settings.value.imageGapX ?? DEFAULT_IMAGE_GAP,
+        y: settings.value.imageGapY ?? DEFAULT_IMAGE_GAP,
+      })
     }
     // Nur bei nutzerausgelöster Layout-Wahl benachrichtigen (nicht bei internen
     // Neuberechnungen mit skipUndo).
@@ -513,6 +516,18 @@ export const useCollageStore = defineStore('collage', () => {
     }
   }
 
+  // Bildabstand des Layouts ändern (Regler) und das aktive Layout neu
+  // berechnen. Die Leinwandgröße bleibt unverändert. Gedrosseltes Undo: ein
+  // Schritt pro Reglerbewegung statt pro Zwischenwert.
+  function updateImageGap(axis: 'x' | 'y', value: number) {
+    if (!Number.isFinite(value)) return
+    saveStateForUndoDebounced()
+    const gap = Math.max(0, Math.round(value))
+    if (axis === 'x') settings.value.imageGapX = gap
+    else settings.value.imageGapY = gap
+    reapplyLayout()
+  }
+
   // ========== Teilbereiche ==========
 
   const ctx: CollageContext = {
@@ -593,6 +608,7 @@ export const useCollageStore = defineStore('collage', () => {
     sendTextToBack: textActions.sendTextToBack,
     // Layout & Einstellungen
     applyLayout,
+    updateImageGap,
     clearCollage,
     updateSettings,
     resizeCanvas: canvasResize.resizeCanvas,

@@ -28,6 +28,8 @@ function makeSettings(overrides: Partial<CollageSettings> = {}): CollageSettings
       style: 'solid',
     },
     cornerRadius: 0,
+    imageGapX: 10,
+    imageGapY: 10,
     ...overrides,
   }
 }

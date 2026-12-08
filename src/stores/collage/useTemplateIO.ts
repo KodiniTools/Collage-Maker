@@ -3,6 +3,7 @@ import { TEMPLATE_MAX_IMAGE_PX, TEMPLATE_JPEG_QUALITY } from '@/config/constants
 import { urlToCompressedDataUrl } from '@/utils/imageCompression'
 import type { CollageContext } from './context'
 import { createDefaultBackgroundImage } from './defaults'
+import { DEFAULT_IMAGE_GAP } from '@/lib/layouts'
 
 /** Vorlagen: aktuelle Collage als Vorlage speichern und Vorlagen laden. */
 export function useTemplateIO(ctx: CollageContext) {
@@ -129,6 +130,8 @@ export function useTemplateIO(ctx: CollageContext) {
         style: ts.border?.style ?? 'solid',
       }
       settings.value.cornerRadius = ts.cornerRadius ?? 0
+      settings.value.imageGapX = ts.imageGapX ?? DEFAULT_IMAGE_GAP
+      settings.value.imageGapY = ts.imageGapY ?? DEFAULT_IMAGE_GAP
 
       // Hintergrundbild: Werte der Vorlage, fehlende Felder (oder ganz ohne
       // Hintergrundbild) auf Standard. Feldweise, um Reaktivität zu erhalten.

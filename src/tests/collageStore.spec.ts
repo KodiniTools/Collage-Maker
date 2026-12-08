@@ -42,6 +42,30 @@ describe('collage store', () => {
       expect(instances.map((i) => [i.x, i.y, i.width, i.height])).toMatchSnapshot()
     })
 
+    it('updateImageGap rechnet das Layout neu, ohne die Leinwand zu ändern', () => {
+      collage.images.push(makeImg('a'), makeImg('b'), makeImg('c'), makeImg('d'))
+      collage.applyLayout('grid-2x2', true)
+      const { width, height } = collage.settings
+      collage.updateImageGap('x', 40)
+      collage.updateImageGap('y', 25)
+      const [a, b, c] = collage.images
+      expect(b.x - (a.x + a.width)).toBeCloseTo(40, 5)
+      expect(c.y - (a.y + a.height)).toBeCloseTo(25, 5)
+      expect(collage.settings.width).toBe(width)
+      expect(collage.settings.height).toBe(height)
+      expect(collage.settings.imageGapX).toBe(40)
+      expect(collage.settings.imageGapY).toBe(25)
+    })
+
+    it('updateImageGap ändert in Freestyle keine Bildpositionen', () => {
+      collage.settings.layout = 'freestyle'
+      collage.images.push(makeImg('a'))
+      const before = { ...collage.images[0] }
+      collage.updateImageGap('x', 50)
+      expect(collage.images[0].x).toBe(before.x)
+      expect(collage.settings.imageGapX).toBe(50)
+    })
+
     it('removeSelectedImages entfernt alle ausgewählten Bilder', () => {
       collage.images.push(makeImg('a'), makeImg('b'), makeImg('c'))
       collage.selectImage('a')

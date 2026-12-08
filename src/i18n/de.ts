@@ -294,6 +294,8 @@ const de = {
     masonry: 'Mauerwerk',
     withSelectedImages: '{count} ausgewählte Bilder werden mit Layout hinzugefügt',
     noImages: 'Wählen Sie Bilder aus der Galerie oder laden Sie neue hoch',
+    gapHorizontal: 'Abstand horizontal',
+    gapVertical: 'Abstand vertikal',
   },
   stylePresets: {
     title: 'Effekte',

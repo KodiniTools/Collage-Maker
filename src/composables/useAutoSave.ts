@@ -7,6 +7,7 @@ import {
   AUTOSAVE_JPEG_QUALITY,
 } from '@/config/constants'
 import { fitWithin } from '@/utils/imageCompression'
+import { DEFAULT_IMAGE_GAP } from '@/lib/layouts'
 
 const STORAGE_KEY = 'collage-maker-autosave'
 
@@ -298,6 +299,8 @@ export function useAutoSave() {
         gridEnabled: state.settings.gridEnabled,
         gridSize: state.settings.gridSize,
         cornerRadius: state.settings.cornerRadius ?? 0,
+        imageGapX: state.settings.imageGapX ?? DEFAULT_IMAGE_GAP,
+        imageGapY: state.settings.imageGapY ?? DEFAULT_IMAGE_GAP,
       })
 
       // Canvas-Rahmen wiederherstellen (mit Defaults für ältere Speicherstände)

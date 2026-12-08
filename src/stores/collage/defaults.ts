@@ -1,4 +1,5 @@
 import type { BackgroundImageSettings, CollageImage, CollageSettings } from '@/types'
+import { DEFAULT_IMAGE_GAP } from '@/lib/layouts'
 
 /** Hintergrundbild ohne Bild und ohne Anpassungen. */
 export function createDefaultBackgroundImage(): BackgroundImageSettings {
@@ -29,6 +30,8 @@ export function createDefaultSettings(): CollageSettings {
       style: 'solid',
     },
     cornerRadius: 0,
+    imageGapX: DEFAULT_IMAGE_GAP,
+    imageGapY: DEFAULT_IMAGE_GAP,
   }
 }
 

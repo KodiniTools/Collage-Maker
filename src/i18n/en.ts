@@ -291,6 +291,8 @@ const en: LocaleMessages = {
     masonry: 'Masonry',
     withSelectedImages: '{count} selected images will be added with layout',
     noImages: 'Select images from gallery or upload new ones',
+    gapHorizontal: 'Horizontal spacing',
+    gapVertical: 'Vertical spacing',
   },
   stylePresets: {
     title: 'Effects',
