@@ -3,6 +3,8 @@
   import { useCollageStore } from '@/stores/collage'
   import { useI18n } from 'vue-i18n'
   import { UiCallout, UiPanel } from '@/components/ui'
+  import ControlSlider from '@/components/image-controls/ControlSlider.vue'
+  import { DEFAULT_IMAGE_GAP } from '@/lib/layouts'
   import type { LayoutType } from '@/types'
 
   const collage = useCollageStore()
@@ -41,6 +43,11 @@
     // Dann Layout anwenden
     collage.applyLayout(layout)
   }
+
+  // Obergrenze der Abstandsregler; das Layout begrenzt zusätzlich so, dass
+  // die Bilder in der Leinwand bleiben (die Leinwand wird nie verändert).
+  const MAX_IMAGE_GAP = 200
+  const showGapControls = computed(() => collage.settings.layout !== 'freestyle')
 </script>
 
 <template>
@@ -75,6 +82,33 @@
       >
         {{ t(layout.labelKey) }}
       </button>
+    </div>
+
+    <div v-if="showGapControls" class="mt-4 space-y-4 border-t border-line pt-4">
+      <ControlSlider
+        :label="t('layout.gapHorizontal')"
+        :display-value="`${collage.settings.imageGapX}px`"
+        :value="collage.settings.imageGapX"
+        :min="0"
+        :max="MAX_IMAGE_GAP"
+        :step="1"
+        :show-reset="collage.settings.imageGapX !== DEFAULT_IMAGE_GAP"
+        :reset-title="t('imageControls.resetValue')"
+        @input="collage.updateImageGap('x', $event)"
+        @reset="collage.updateImageGap('x', DEFAULT_IMAGE_GAP)"
+      />
+      <ControlSlider
+        :label="t('layout.gapVertical')"
+        :display-value="`${collage.settings.imageGapY}px`"
+        :value="collage.settings.imageGapY"
+        :min="0"
+        :max="MAX_IMAGE_GAP"
+        :step="1"
+        :show-reset="collage.settings.imageGapY !== DEFAULT_IMAGE_GAP"
+        :reset-title="t('imageControls.resetValue')"
+        @input="collage.updateImageGap('y', $event)"
+        @reset="collage.updateImageGap('y', DEFAULT_IMAGE_GAP)"
+      />
     </div>
   </UiPanel>
 </template>

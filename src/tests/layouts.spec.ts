@@ -191,3 +191,119 @@ describe('computeLayout', () => {
     })
   })
 })
+
+describe('computeLayout – Bildabstände', () => {
+  // 16:9-Bilder wie im Screenshot-Fall (801 × 713, Grid 3×3)
+  const W = 801
+  const H = 713
+  const make169 = (n: number) => Array.from({ length: n }, (_, i) => makeImg(`w-${i}`, 1600, 900))
+
+  function edgesGapX(a: CollageImage, b: CollageImage) {
+    return b.x - (a.x + a.width)
+  }
+  function edgesGapY(a: CollageImage, b: CollageImage) {
+    return b.y - (a.y + a.height)
+  }
+
+  it('setzt im Raster exakt den horizontalen und vertikalen Abstand', () => {
+    const imgs = make169(9)
+    computeLayout('grid-3x3', imgs, W, H, { x: 10, y: 20 })
+    expect(edgesGapX(imgs[0], imgs[1])).toBeCloseTo(10, 5)
+    expect(edgesGapX(imgs[1], imgs[2])).toBeCloseTo(10, 5)
+    expect(edgesGapY(imgs[0], imgs[3])).toBeCloseTo(20, 5)
+    expect(edgesGapY(imgs[3], imgs[6])).toBeCloseTo(20, 5)
+  })
+
+  it('zentriert den Bildblock in der Leinwand', () => {
+    const imgs = make169(9)
+    computeLayout('grid-3x3', imgs, W, H, { x: 10, y: 20 })
+    const left = imgs[0].x
+    const right = W - (imgs[2].x + imgs[2].width)
+    const top = imgs[0].y
+    const bottom = H - (imgs[6].y + imgs[6].height)
+    expect(left).toBeCloseTo(right, 5)
+    expect(top).toBeCloseTo(bottom, 5)
+  })
+
+  it('ändert die Bildgröße nicht, solange der vertikale Abstand passt', () => {
+    const a = make169(9)
+    const b = make169(9)
+    computeLayout('grid-3x3', a, W, H, { x: 10, y: 10 })
+    computeLayout('grid-3x3', b, W, H, { x: 10, y: 60 })
+    expect(b[0].width).toBeCloseTo(a[0].width, 5)
+    expect(b[0].height).toBeCloseTo(a[0].height, 5)
+    expect(edgesGapY(b[0], b[3])).toBeCloseTo(60, 5)
+  })
+
+  it('verkleinert die Bilder bei großem Abstand statt die Leinwand zu verlassen', () => {
+    const imgs = make169(9)
+    computeLayout('grid-3x3', imgs, W, H, { x: 200, y: 200 })
+    for (const img of imgs) {
+      expect(img.x).toBeGreaterThanOrEqual(0)
+      expect(img.y).toBeGreaterThanOrEqual(0)
+      expect(img.x + img.width).toBeLessThanOrEqual(W + 1e-6)
+      expect(img.y + img.height).toBeLessThanOrEqual(H + 1e-6)
+      expect(img.width / img.height).toBeCloseTo(16 / 9, 5)
+    }
+    expect(edgesGapX(imgs[0], imgs[1])).toBeCloseTo(200, 5)
+  })
+
+  it('begrenzt unmögliche Abstände, sodass Bilder sichtbar bleiben', () => {
+    const imgs = make169(4)
+    computeLayout('grid-2x2', imgs, 100, 100, { x: 5000, y: 5000 })
+    for (const img of imgs) {
+      expect(img.width).toBeGreaterThan(0)
+      expect(img.x + img.width).toBeLessThanOrEqual(100 + 1e-6)
+      expect(img.y + img.height).toBeLessThanOrEqual(100 + 1e-6)
+    }
+  })
+
+  it('behandelt ungültige Abstände wie den Standard', () => {
+    const a = make169(4)
+    const b = make169(4)
+    computeLayout('grid-2x2', a, W, H)
+    computeLayout('grid-2x2', b, W, H, { x: Number.NaN, y: -5 })
+    expect(b[0].x).toBeCloseTo(a[0].x, 5)
+    expect(edgesGapY(b[0], b[2])).toBeCloseTo(0, 5)
+  })
+
+  it('hält gemischte Formate in Spalten und Zeilen mit Abstand auseinander', () => {
+    const imgs = [
+      makeImg('p', 900, 1600),
+      makeImg('l', 1600, 900),
+      makeImg('l2', 1600, 900),
+      makeImg('p2', 900, 1600),
+    ]
+    computeLayout('grid-2x2', imgs, 800, 800, { x: 30, y: 40 })
+    // Spaltengrenze: rechte Kante Spalte 0 + 30 = linke Kante Spalte 1
+    const col0Right = Math.max(imgs[0].x + imgs[0].width, imgs[2].x + imgs[2].width)
+    const col1Left = Math.min(imgs[1].x, imgs[3].x)
+    expect(col1Left - col0Right).toBeGreaterThanOrEqual(30 - 1e-6)
+    const row0Bottom = Math.max(imgs[0].y + imgs[0].height, imgs[1].y + imgs[1].height)
+    const row1Top = Math.min(imgs[2].y, imgs[3].y)
+    expect(row1Top - row0Bottom).toBeGreaterThanOrEqual(40 - 1e-6)
+  })
+
+  it.each([
+    'magazine',
+    'spotlight',
+    'hero',
+    'sidebar',
+    'mosaic',
+    'panorama',
+    'triptych',
+    'masonry',
+  ] as const)('%s: Standardabstand entspricht dem bisherigen 5-px-Zellrand', (layout) => {
+    const a = make169(6)
+    const b = make169(6)
+    computeLayout(layout, a, 800, 600)
+    computeLayout(layout, b, 800, 600, { x: 10, y: 10 })
+    expect(b.map((i) => [i.x, i.y, i.width, i.height])).toEqual(
+      a.map((i) => [i.x, i.y, i.width, i.height])
+    )
+    for (const img of b) {
+      expect(img.x + img.width).toBeLessThanOrEqual(800 + 1e-6)
+      expect(img.y + img.height).toBeLessThanOrEqual(600 + 1e-6)
+    }
+  })
+})

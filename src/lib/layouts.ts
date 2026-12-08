@@ -1,16 +1,107 @@
 import type { CollageImage, LayoutType } from '@/types'
 
+/** Abstand zwischen den Bildern eines Layouts in px (horizontal/vertikal). */
+export interface LayoutGaps {
+  x: number
+  y: number
+}
+
+/** Standardabstand: entspricht den bisherigen 2 × 5 px Zellrand. */
+export const DEFAULT_IMAGE_GAP = 10
+/** Fester Außenrand der Raster-Layouts zur Leinwandkante in px. */
+const GRID_MARGIN = 5
+/** Kleinste Zellgröße, auf die ein großer Abstand die Bilder schrumpfen darf. */
+const MIN_GRID_CELL = 20
+
+/** Ungültige Werte → Standard; negative → 0; so groß, dass Zellen ≥ MIN_GRID_CELL bleiben. */
+function clampGridGap(gap: number, size: number, count: number): number {
+  const value = Number.isFinite(gap) ? Math.max(0, gap) : DEFAULT_IMAGE_GAP
+  if (count < 2) return value
+  const max = (size - 2 * GRID_MARGIN - count * MIN_GRID_CELL) / (count - 1)
+  return Math.max(0, Math.min(value, max))
+}
+
+/**
+ * Raster mit exakten Abständen: Jedes Bild wird seitenverhältnistreu in eine
+ * Zellbox eingepasst, deren Größe sich aus Leinwand, Außenrand und Abständen
+ * ergibt. Danach werden Spalten (breitestes Bild) und Zeilen (höchstes Bild)
+ * dicht mit gapX/gapY aneinandergereiht und der Block zentriert. Die Leinwand
+ * wird nie verändert; bei großen Abständen werden die Bilder kleiner.
+ */
+function layoutGrid(
+  images: CollageImage[],
+  cols: number,
+  rows: number,
+  w: number,
+  h: number,
+  gaps: LayoutGaps
+): void {
+  if (images.length === 0) return
+  const gapX = clampGridGap(gaps.x, w, cols)
+  const gapY = clampGridGap(gaps.y, h, rows)
+  const boxWidth = (w - 2 * GRID_MARGIN - (cols - 1) * gapX) / cols
+  const boxHeight = (h - 2 * GRID_MARGIN - (rows - 1) * gapY) / rows
+
+  const usedCols = Math.min(cols, images.length)
+  const usedRows = Math.ceil(images.length / cols)
+  const colWidths = new Array<number>(cols).fill(0)
+  const rowHeights = new Array<number>(Math.max(rows, usedRows)).fill(0)
+
+  images.forEach((img, index) => {
+    fitImage(img, 0, 0, boxWidth, boxHeight, 0)
+    const col = index % cols
+    const row = Math.floor(index / cols)
+    colWidths[col] = Math.max(colWidths[col], img.width)
+    rowHeights[row] = Math.max(rowHeights[row], img.height)
+  })
+
+  // Leere Spalten/Zeilen (weniger Bilder als Felder) bekommen die Größe der
+  // belegten, damit der Block die Form des vollen Rasters behält und die
+  // Bilder wie bisher oben links beginnen.
+  const typicalWidth = Math.max(...colWidths.slice(0, usedCols))
+  const typicalHeight = Math.max(...rowHeights.slice(0, usedRows))
+  colWidths.fill(typicalWidth, usedCols)
+  rowHeights.fill(typicalHeight, usedRows)
+
+  const sum = (values: number[]) => values.reduce((a, b) => a + b, 0)
+  const blockWidth = sum(colWidths) + (colWidths.length - 1) * gapX
+  const blockHeight = sum(rowHeights) + (rowHeights.length - 1) * gapY
+
+  const colStarts: number[] = []
+  let cursorX = (w - blockWidth) / 2
+  colWidths.forEach((cw) => {
+    colStarts.push(cursorX)
+    cursorX += cw + gapX
+  })
+  const rowStarts: number[] = []
+  let cursorY = (h - blockHeight) / 2
+  rowHeights.forEach((rh) => {
+    rowStarts.push(cursorY)
+    cursorY += rh + gapY
+  })
+
+  images.forEach((img, index) => {
+    const col = index % cols
+    const row = Math.floor(index / cols)
+    img.x = colStarts[col] + (colWidths[col] - img.width) / 2
+    img.y = rowStarts[row] + (rowHeights[row] - img.height) / 2
+  })
+}
+
 export function fitImage(
   img: { x: number; y: number; width: number; height: number; rotation: number },
   cellX: number,
   cellY: number,
   cellWidth: number,
   cellHeight: number,
-  padding = 5
+  padding = 5,
+  paddingY = padding
 ): void {
   const aspectRatio = img.width / img.height
-  const availableWidth = cellWidth - padding * 2
-  const availableHeight = cellHeight - padding * 2
+  // Mindestens 1 px Platz, damit sehr große Abstände kein Bild auf 0 oder
+  // negative Größe schrumpfen lassen.
+  const availableWidth = Math.max(1, cellWidth - padding * 2)
+  const availableHeight = Math.max(1, cellHeight - paddingY * 2)
 
   let newWidth: number
   let newHeight: number
@@ -40,10 +131,22 @@ export function computeLayout(
   layout: LayoutType,
   images: CollageImage[],
   canvasWidth: number,
-  canvasHeight: number
+  canvasHeight: number,
+  gaps: LayoutGaps = { x: DEFAULT_IMAGE_GAP, y: DEFAULT_IMAGE_GAP }
 ): void {
   const w = canvasWidth
   const h = canvasHeight
+  // Nicht-Raster-Layouts: halber Abstand als Zellrand je Seite, sodass
+  // zwischen zwei Zellen mindestens der eingestellte Abstand liegt.
+  const padX = Number.isFinite(gaps.x) ? Math.max(0, gaps.x) / 2 : DEFAULT_IMAGE_GAP / 2
+  const padY = Number.isFinite(gaps.y) ? Math.max(0, gaps.y) / 2 : DEFAULT_IMAGE_GAP / 2
+  const fit = (
+    img: CollageImage,
+    cellX: number,
+    cellY: number,
+    cellWidth: number,
+    cellHeight: number
+  ) => fitImage(img, cellX, cellY, cellWidth, cellHeight, padX, padY)
 
   // Grid-basierte Layouts (bestehend)
   if (layout === 'grid-2x2' || layout === 'grid-3x3' || layout === 'grid-2x3') {
@@ -53,14 +156,7 @@ export function computeLayout(
     // innerhalb der Leinwand bleiben (statt unterhalb herauszulaufen).
     const rows = Math.max(baseRows, Math.ceil(images.length / cols))
 
-    const cellWidth = w / cols
-    const cellHeight = h / rows
-
-    images.forEach((img, index) => {
-      const col = index % cols
-      const row = Math.floor(index / cols)
-      fitImage(img, col * cellWidth, row * cellHeight, cellWidth, cellHeight)
-    })
+    layoutGrid(images, cols, rows, w, h, gaps)
   }
   // Magazin-Layout: Großes Bild links, kleinere rechts gestapelt
   else if (layout === 'magazine') {
@@ -70,12 +166,12 @@ export function computeLayout(
     images.forEach((img, index) => {
       if (index === 0) {
         // Großes Hauptbild links (2/3 Breite, volle Höhe)
-        fitImage(img, 0, 0, w * 0.65, h)
+        fit(img, 0, 0, w * 0.65, h)
       } else {
         // Bilder rechts gleichmäßig vertikal verteilen
         const rightIndex = index - 1
         const rowHeight = h / rightRows
-        fitImage(img, w * 0.65, rightIndex * rowHeight, w * 0.35, rowHeight)
+        fit(img, w * 0.65, rightIndex * rowHeight, w * 0.35, rowHeight)
       }
     })
   }
@@ -84,15 +180,15 @@ export function computeLayout(
     images.forEach((img, index) => {
       if (index === 0) {
         // Großes Spotlight-Bild oben (70% Höhe)
-        fitImage(img, 0, 0, w, h * 0.7)
+        fit(img, 0, 0, w, h * 0.7)
       } else if (index >= 1 && index <= 3) {
         // 3 kleinere Bilder unten nebeneinander
         const col = index - 1
-        fitImage(img, (w / 3) * col, h * 0.7, w / 3, h * 0.3)
+        fit(img, (w / 3) * col, h * 0.7, w / 3, h * 0.3)
       } else {
         // Weitere Bilder in zweiter Reihe unten
         const col = (index - 4) % 3
-        fitImage(img, (w / 3) * col, h * 0.85, w / 3, h * 0.15)
+        fit(img, (w / 3) * col, h * 0.85, w / 3, h * 0.15)
       }
     })
   }
@@ -101,12 +197,12 @@ export function computeLayout(
     images.forEach((img, index) => {
       if (index === 0) {
         // Hero-Bild oben (60% Höhe)
-        fitImage(img, 0, 0, w, h * 0.6)
+        fit(img, 0, 0, w, h * 0.6)
       } else {
         // Kleinere Bilder unten nebeneinander
         const cols = Math.max(images.length - 1, 1)
         const col = index - 1
-        fitImage(img, (w / cols) * col, h * 0.6, w / cols, h * 0.4)
+        fit(img, (w / cols) * col, h * 0.6, w / cols, h * 0.4)
       }
     })
   }
@@ -121,10 +217,10 @@ export function computeLayout(
       if (index < sidebarCount) {
         // Sidebar-Bilder links (gleichmäßig verteilt)
         const sidebarRows = sidebarCount
-        fitImage(img, 0, (h / sidebarRows) * index, sidebarWidth, h / sidebarRows)
+        fit(img, 0, (h / sidebarRows) * index, sidebarWidth, h / sidebarRows)
       } else if (mainCount === 1) {
         // Ein großes Bild rechts
-        fitImage(img, sidebarWidth, 0, mainWidth, h)
+        fit(img, sidebarWidth, 0, mainWidth, h)
       } else {
         // Mehrere Bilder rechts in einem Grid
         const rightIndex = index - sidebarCount
@@ -132,7 +228,7 @@ export function computeLayout(
         const rows = Math.ceil(mainCount / cols)
         const col = rightIndex % cols
         const row = Math.floor(rightIndex / cols)
-        fitImage(
+        fit(
           img,
           sidebarWidth + (mainWidth / cols) * col,
           (h / rows) * row,
@@ -156,7 +252,7 @@ export function computeLayout(
 
     images.forEach((img, index) => {
       const pos = positions[index % positions.length]
-      fitImage(img, w * pos.x, h * pos.y, w * pos.w, h * pos.h)
+      fit(img, w * pos.x, h * pos.y, w * pos.w, h * pos.h)
     })
   }
   // Diagonal-Layout: Bilder diagonal angeordnet
@@ -167,13 +263,13 @@ export function computeLayout(
       if (index < 4) {
         const offsetX = (w - imgSize) * (index / 3)
         const offsetY = (h - imgSize) * (index / 3)
-        fitImage(img, offsetX, offsetY, imgSize, imgSize)
+        fit(img, offsetX, offsetY, imgSize, imgSize)
       } else {
         // Weitere Bilder in Ecken
         const corner = (index - 4) % 4
         const x = corner % 2 === 0 ? 0 : w - imgSize / 2
         const y = corner < 2 ? 0 : h - imgSize / 2
-        fitImage(img, x, y, imgSize / 2, imgSize / 2)
+        fit(img, x, y, imgSize / 2, imgSize / 2)
       }
     })
   }
@@ -186,12 +282,12 @@ export function computeLayout(
     images.forEach((img, index) => {
       if (index === 0) {
         // Großes Panoramabild oben
-        fitImage(img, 0, 0, w, topHeight)
+        fit(img, 0, 0, w, topHeight)
       } else {
         // Bilder unten in einer Reihe
         const col = index - 1
         const colWidth = w / bottomCount
-        fitImage(img, colWidth * col, topHeight, colWidth, bottomHeight)
+        fit(img, colWidth * col, topHeight, colWidth, bottomHeight)
       }
     })
   }
@@ -205,7 +301,7 @@ export function computeLayout(
     images.forEach((img, index) => {
       if (index === 0) {
         // Großes zentriertes Hauptbild
-        fitImage(img, centerX, centerY, centerSize, centerSize)
+        fit(img, centerX, centerY, centerSize, centerSize)
       } else {
         // Kleinere Bilder in den Ecken und an den Seiten
         const positions = [
@@ -219,7 +315,7 @@ export function computeLayout(
           { x: w - cornerSize, y: (h - cornerSize) / 2 }, // Rechts mitte
         ]
         const pos = positions[(index - 1) % positions.length]
-        fitImage(img, pos.x, pos.y, cornerSize, cornerSize)
+        fit(img, pos.x, pos.y, cornerSize, cornerSize)
       }
     })
   }
@@ -231,13 +327,13 @@ export function computeLayout(
     images.forEach((img, index) => {
       if (index === 0) {
         // Großes mittleres Bild
-        fitImage(img, sideWidth, 0, centerWidth, h)
+        fit(img, sideWidth, 0, centerWidth, h)
       } else if (index === 1) {
         // Linkes Bild
-        fitImage(img, 0, 0, sideWidth, h)
+        fit(img, 0, 0, sideWidth, h)
       } else if (index === 2) {
         // Rechtes Bild
-        fitImage(img, sideWidth + centerWidth, 0, sideWidth, h)
+        fit(img, sideWidth + centerWidth, 0, sideWidth, h)
       } else {
         // Weitere Bilder: verteile auf linke und rechte Spalte
         const sideIndex = index - 3
@@ -247,9 +343,9 @@ export function computeLayout(
         const rowHeight = h / Math.max(rowsPerSide, 1)
 
         if (isLeft) {
-          fitImage(img, 0, rowHeight * rowIndex, sideWidth, rowHeight)
+          fit(img, 0, rowHeight * rowIndex, sideWidth, rowHeight)
         } else {
-          fitImage(img, sideWidth + centerWidth, rowHeight * rowIndex, sideWidth, rowHeight)
+          fit(img, sideWidth + centerWidth, rowHeight * rowIndex, sideWidth, rowHeight)
         }
       }
     })
@@ -280,7 +376,7 @@ export function computeLayout(
 
     images.forEach((img, index) => {
       const cell = cells[index]
-      fitImage(img, cell.col * colWidth, cell.y * scale, colWidth, cell.height * scale)
+      fit(img, cell.col * colWidth, cell.y * scale, colWidth, cell.height * scale)
     })
   }
 }

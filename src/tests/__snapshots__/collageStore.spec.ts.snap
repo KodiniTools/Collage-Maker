@@ -138,13 +138,13 @@ exports[`collage store > Bilder > addImages wendet das aktive Layout an 1`] = `
 [
   [
     5,
-    11.666666666666657,
+    25,
     223.33333333333334,
     223.33333333333334,
   ],
   [
     238.33333333333334,
-    11.666666666666657,
+    25,
     223.33333333333334,
     223.33333333333334,
   ],
@@ -367,6 +367,8 @@ exports[`collage store > Vorlagen > saveAsTemplate bettet Bilder als Data-URL ei
       "gridEnabled": false,
       "gridSize": 50,
       "height": 740,
+      "imageGapX": 10,
+      "imageGapY": 10,
       "layout": "grid-3x3",
       "width": 700,
     },
