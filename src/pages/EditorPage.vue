@@ -6,6 +6,7 @@
    */
   import './editor-controls.css'
   import './editor-workspace.css'
+  import '@/design-system/editor-console.css'
   import { useI18n } from 'vue-i18n'
   import { ref, onMounted, onUnmounted, nextTick } from 'vue'
   import ThumbnailBar from '@/components/ThumbnailBar.vue'
@@ -93,7 +94,7 @@
 
     <!-- Main Content -->
     <main class="collage-shell flex-1 py-3 sm:py-6">
-      <div class="flex flex-col lg:flex-row gap-3 lg:gap-4">
+      <div class="collage-console flex flex-col lg:flex-row gap-3 lg:gap-4">
         <EditorToolbar :active-tool="activeTool" @select="selectTool" />
 
         <EditorToolPanel :active-tool="activeTool" />

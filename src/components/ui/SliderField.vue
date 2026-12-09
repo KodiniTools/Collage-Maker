@@ -4,7 +4,7 @@
       type="range"
       class="slider-field__range"
       :class="rangeClass"
-      :style="rangeStyle"
+      :style="[rangeStyle, fillStyle]"
       :aria-labelledby="autoLabelledby || undefined"
       v-bind="rangeAttrs($attrs)"
       :min="min"
@@ -211,6 +211,24 @@
   const resetTitle = computed(() =>
     hasDefault.value ? `${t('slider_reset')} (${formatValue(defaultNum.value)})` : ''
   )
+
+  /**
+   * Füllstand der Spur in Prozent als CSS-Variablen (für den Konsolen-Look des Editors,
+   * siehe design-system/editor-console.css). Bereiche um null füllen vom Nullpunkt bis zum
+   * Daumen, alle anderen vom Anfang bis zum Daumen.
+   */
+  const fillStyle = computed(() => {
+    const span = maxNum.value - minNum.value
+    if (!(span > 0)) return undefined
+    const percent = (value: number): number =>
+      Math.min(100, Math.max(0, ((value - minNum.value) / span) * 100))
+    const thumb = percent(numericValue.value)
+    const origin = minNum.value < 0 && maxNum.value > 0 ? percent(0) : 0
+    return {
+      '--slider-fill-start': `${Math.min(origin, thumb)}%`,
+      '--slider-fill-end': `${Math.max(origin, thumb)}%`,
+    }
+  })
 
   function formatValue(n: number): string {
     return roundTo(n).toFixed(decimals.value)

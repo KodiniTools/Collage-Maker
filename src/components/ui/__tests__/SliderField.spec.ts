@@ -37,6 +37,20 @@ describe('SliderField', () => {
     expect(w.find('button.slider-field__reset').exists()).toBe(true)
   })
 
+  it('exposes the track fill as CSS variables (from start, or from zero for ranges around zero)', () => {
+    const style = (props: Record<string, unknown>, attrs: Record<string, unknown> = {}) =>
+      mountField(props, attrs).find('input[type="range"]').attributes('style')
+    expect(style({ modelValue: 50, min: 0, max: 200 })).toContain('--slider-fill-start: 0%')
+    expect(style({ modelValue: 50, min: 0, max: 200 })).toContain('--slider-fill-end: 25%')
+    expect(style({ modelValue: -90, min: -180, max: 180 })).toContain('--slider-fill-start: 25%')
+    expect(style({ modelValue: -90, min: -180, max: 180 })).toContain('--slider-fill-end: 50%')
+    expect(style({ modelValue: 90, min: -180, max: 180 })).toContain('--slider-fill-end: 75%')
+    expect(style({ modelValue: 500, min: 0, max: 200 })).toContain('--slider-fill-end: 100%')
+    expect(style({ modelValue: '30', min: '0', max: '60' })).toContain('--slider-fill-end: 50%')
+    // ein eigener style des Aufrufers bleibt erhalten
+    expect(style({}, { style: 'width: 10px' })).toContain('width: 10px')
+  })
+
   it('hides the reset button without defaultValue', () => {
     const w = mountField({ defaultValue: undefined })
     expect(w.find('button.slider-field__reset').exists()).toBe(false)
