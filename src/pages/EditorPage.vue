@@ -100,7 +100,10 @@
         <EditorToolPanel :active-tool="activeTool" />
 
         <!-- Canvas - Expands to fill available space -->
-        <section class="collage-workspace flex-1 min-w-0" aria-labelledby="collage-workspace-title">
+        <section
+          class="collage-workspace flex-1 min-w-0 lg:self-start"
+          aria-labelledby="collage-workspace-title"
+        >
           <div class="collage-workspace-header">
             <h2 id="collage-workspace-title">{{ t('editor.tabCanvas') }}</h2>
             <span>

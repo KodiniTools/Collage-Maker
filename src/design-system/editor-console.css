@@ -8,7 +8,8 @@
  * hier in src/design-system/ (ausgenommen von designTokens.spec),
  * und jede Regel ist auf #app .collage-editor bzw. #app #modal-portal begrenzt
  * (geprüft in src/tests/editorConsole.spec.ts). Startseite, FAQ, Blog sowie
- * globale Navigation und Footer bleiben unberührt. Schalter bleiben flach.
+ * globale Navigation und Footer bleiben unberührt. Schalter bleiben flach, und die
+ * Schrift bleibt durchgehend 400 (editor-controls.css, Entscheidung Kodini 2026-11-25).
  *
  * Barrierefreiheit (WCAG 2.1 AA): Textpaare >= 4,5:1, Bedienelemente und Fokus >= 3:1.
  * Fokusring im hellen Theme dunkelblau (#0058a0), weil Gold auf Weiss 3:1 nicht erreicht.
@@ -201,7 +202,6 @@
 
 #app :is(.collage-editor, #modal-portal) :is(.ui-panel__title, .collage-workspace-header h2) {
   color: var(--eq-console-text);
-  font-weight: 500;
   letter-spacing: 0.01em;
 }
 
@@ -263,7 +263,6 @@
   box-shadow:
     0 3px 6px rgba(0, 0, 0, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  font-weight: 500;
 }
 
 #app
@@ -359,8 +358,8 @@
 }
 
 /* ---------- Regler: blaue Schiene, goldener Schieberknopf ---------- */
+/* Spurhöhe bleibt 8 px (editor-controls.css, Etappe 3) */
 #app :is(.collage-editor, #modal-portal) .slider-field__range {
-  height: 6px;
   border-radius: 3px;
   background: linear-gradient(
     to right,
@@ -377,7 +376,7 @@
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
-#app :is(.collage-editor, #modal-portal) .slider-field__range::-webkit-slider-thumb {
+#app :is(.collage-editor, #modal-portal) input.slider-field__range::-webkit-slider-thumb {
   width: 11px;
   height: 22px;
   border: 1px solid var(--eq-knob-border);
@@ -391,11 +390,11 @@
   cursor: grab;
 }
 
-#app :is(.collage-editor, #modal-portal) .slider-field__range::-moz-range-track {
+#app :is(.collage-editor, #modal-portal) input.slider-field__range::-moz-range-track {
   background: transparent;
 }
 
-#app :is(.collage-editor, #modal-portal) .slider-field__range::-moz-range-thumb {
+#app :is(.collage-editor, #modal-portal) input.slider-field__range::-moz-range-thumb {
   width: 11px;
   height: 22px;
   border: 1px solid var(--eq-knob-border);
@@ -411,16 +410,13 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Touch: größere Spur und größerer Schieber ---------- */
+/* ---------- Touch: größerer Schieber ---------- */
 @media (pointer: coarse) {
-  #app :is(.collage-editor, #modal-portal) .slider-field__range {
-    height: 8px;
-  }
-  #app :is(.collage-editor, #modal-portal) .slider-field__range::-webkit-slider-thumb {
+  #app :is(.collage-editor, #modal-portal) input.slider-field__range::-webkit-slider-thumb {
     width: 18px;
     height: 28px;
   }
-  #app :is(.collage-editor, #modal-portal) .slider-field__range::-moz-range-thumb {
+  #app :is(.collage-editor, #modal-portal) input.slider-field__range::-moz-range-thumb {
     width: 18px;
     height: 28px;
   }
@@ -452,7 +448,7 @@
   #app :is(.collage-editor, #modal-portal) .slider-field__range {
     border: 1px solid CanvasText;
   }
-  #app :is(.collage-editor, #modal-portal) .slider-field__range::-webkit-slider-thumb {
+  #app :is(.collage-editor, #modal-portal) input.slider-field__range::-webkit-slider-thumb {
     background: ButtonText;
   }
   #app

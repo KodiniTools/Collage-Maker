@@ -54,6 +54,10 @@ describe('Konsolen-Look: Geltungsbereich und Einbindung', () => {
   it('Schalter bleiben flach (keine Konsolen-Regel für .ui-switch)', () => {
     expect(css).not.toContain('ui-switch')
   })
+
+  it('setzt kein Schriftgewicht (Editor bleibt durchgehend bei 400)', () => {
+    expect(css).not.toMatch(/font-weight/)
+  })
 })
 
 describe('Konsolen-Look: Kontraste (WCAG 2.1 AA)', () => {

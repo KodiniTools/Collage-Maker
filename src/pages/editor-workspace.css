@@ -27,9 +27,13 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Maximale Höhe der Bühne. Die tatsächliche Höhe folgt der eingepassten Leinwand
+   (useCanvasPan: stageHeight), bei Zoom über 100 % gilt die volle Höhe. */
 #app .collage-workspace-stage {
   height: max(18rem, calc(100vh - 12rem));
   height: max(18rem, calc(100dvh - 12rem));
+  max-height: max(18rem, calc(100vh - 12rem));
+  max-height: max(18rem, calc(100dvh - 12rem));
   overflow: hidden;
   background-color: var(--ds-surface-0);
   background-image: var(--collage-stage-pattern);
@@ -76,5 +80,7 @@
   #app .collage-workspace-stage {
     height: clamp(16rem, 55vh, 30rem);
     height: clamp(16rem, 55dvh, 30rem);
+    max-height: clamp(16rem, 55vh, 30rem);
+    max-height: clamp(16rem, 55dvh, 30rem);
   }
 }

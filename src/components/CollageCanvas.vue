@@ -28,7 +28,7 @@
     collage.setCanvasZoom(Math.round((collage.canvasZoom + delta) * 100) / 100)
   }
 
-  const { autoFitScale, panOffset, spacePressed } = useCanvasPan(container)
+  const { autoFitScale, stageHeight, panOffset, spacePressed } = useCanvasPan(container)
   const { activeGuides, detectAlignments, detectResizeAlignments, drawGuides } =
     useAlignmentGuides()
   const { getCtx } = useCanvasRenderer(canvas, drawGuides, autoFitScale)
@@ -113,6 +113,7 @@
   <div
     ref="container"
     class="collage-workspace-stage group w-full bg-surface-2 p-4 relative flex items-center justify-center transition-all duration-slow"
+    :style="stageHeight === null ? undefined : { height: `${stageHeight}px` }"
   >
     <!-- Zoom-Steuerung: nur aktiv, sobald Bilder auf dem Canvas liegen;
          auf Zeigegeräten erst bei Mouse-Over (oder Tastaturfokus) eingeblendet -->

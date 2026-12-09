@@ -97,6 +97,33 @@ test.describe('Editor (Smoke)', () => {
     await expect(page.getByText('Zoom: 100%')).toBeVisible()
   })
 
+  test('Bühne passt sich der Leinwand an, die Leinwand bleibt gleich gross', async ({ page }) => {
+    const stage = page.locator('.collage-workspace-stage')
+    const canvas = stage.locator('canvas[data-collage-canvas]')
+    const maxHeight = await stage.evaluate((el) => parseFloat(getComputedStyle(el).maxHeight))
+    const box = async () => (await canvas.boundingBox())!
+
+    // Querformat: Bühne = eingepasste Leinwand + 56 px oben und unten (+ 2 px Rahmen)
+    const panel = page.getByRole('region', { name: 'Canvas-Größe' })
+    await panel.getByRole('spinbutton', { name: /^Breite/ }).fill('1307')
+    await panel.getByRole('spinbutton', { name: /^Höhe/ }).fill('772')
+    await expect(panel.getByText('Höhe: 772px')).toBeVisible()
+    await expect
+      .poll(async () => Math.round((await stage.boundingBox())!.height - (await box()).height))
+      .toBeGreaterThanOrEqual(112)
+    const fitted = await box()
+    const stageHeight = (await stage.boundingBox())!.height
+    expect(stageHeight).toBeLessThan(maxHeight)
+    expect(stageHeight - fitted.height).toBeLessThanOrEqual(116)
+
+    // Zoom über 100 %: volle Höhe zum Verschieben; zurück auf 100 %: gleiche Leinwandgröße
+    await page.getByRole('spinbutton', { name: 'Zoom (Wert)' }).fill('150')
+    await expect.poll(async () => (await stage.boundingBox())!.height).toBeCloseTo(maxHeight, 0)
+    await page.getByRole('button', { name: 'Ansicht zurücksetzen' }).click()
+    await expect.poll(async () => (await box()).width).toBeCloseTo(fitted.width, 0)
+    expect((await box()).height).toBeCloseTo(fitted.height, 0)
+  })
+
   test('Hintergrundfarbe über ColorField (HSL-Regler und Hex-Feld)', async ({ page }) => {
     const swatch = page.getByRole('button', { name: /^Hintergrund #/ })
     await expect(swatch).toHaveAttribute('aria-expanded', 'false')
@@ -249,26 +276,31 @@ test.describe('Editor (Smoke)', () => {
     await expect(dialog).toBeHidden()
   })
 
-  test('Etappe 3: Hauptbuttons dunkelgold, Regler höher, Dialog übernimmt die Editorfarben', async ({
+  test('Konsolen-Look: Hauptbuttons als helle Goldknöpfe, Regler mit Füllstand, Dialog übernimmt die Knöpfe', async ({
     page,
   }) => {
-    const GOLD = 'rgb(143, 99, 32)'
+    // Helles Theme (Standard): heller Goldknopf, weisse Schrift mit dunkler Kontur
+    // (Variante B wie im Bildkonverter, siehe design-system/editor-console.css).
+    const KNOB = /linear-gradient\(rgb\(247, 220, 160\) 0%, rgb\(217, 168, 86\) 38%/
     const WHITE = 'rgb(255, 255, 255)'
+    const CONTOUR = /rgb\(74, 47, 10\)/
 
     const pick = page.getByRole('button', { name: 'Bilder auswählen' })
-    await expect(pick).toHaveCSS('background-color', GOLD)
+    await expect(pick).toHaveCSS('background-image', KNOB)
     await expect(pick).toHaveCSS('color', WHITE)
+    await expect(pick).toHaveCSS('text-shadow', CONTOUR)
 
     const slider = page
       .getByRole('region', { name: 'Canvas-Größe' })
       .getByRole('slider', { name: 'Breite' })
     await expect(slider).toHaveCSS('height', '8px')
+    await expect(slider).toHaveAttribute('style', /--slider-fill-end: \d/)
 
     await page.getByRole('button', { name: 'Als Vorlage speichern' }).first().click()
     const save = page
       .locator('#modal-portal')
       .getByRole('button', { name: 'Speichern', exact: true })
-    await expect(save).toHaveCSS('background-color', GOLD)
+    await expect(save).toHaveCSS('background-image', KNOB)
     await expect(save).toHaveCSS('color', WHITE)
   })
 
@@ -294,15 +326,15 @@ test.describe('Editor (Smoke)', () => {
     )
   })
 
-  test('Etappe 4: Arbeitsbereich zeigt Pixelmaße, Punktmuster und die Bildleiste unter der Leinwand', async ({
+  test('Arbeitsbereich zeigt Pixelmaße, Display-Raster und die Bildleiste unter der Leinwand', async ({
     page,
   }) => {
     const workspace = page.getByRole('region', { name: 'Leinwand', exact: true })
     await expect(workspace.getByText('700 × 740 px')).toBeVisible()
 
     const stage = workspace.locator('.collage-workspace-stage')
-    await expect(stage).toHaveCSS('background-image', /radial-gradient/)
-    // Das Muster liegt nur auf dem Container, nie auf dem exportierten <canvas>.
+    await expect(stage).toHaveCSS('background-image', /repeating-linear-gradient/)
+    // Das Raster liegt nur auf dem Container, nie auf dem exportierten <canvas>.
     await expect(stage.locator('canvas[data-collage-canvas]')).toHaveCSS('background-image', 'none')
 
     await uploadImages(page, [imageFile('a.png')])
