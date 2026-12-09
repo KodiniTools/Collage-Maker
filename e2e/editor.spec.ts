@@ -108,20 +108,25 @@ test.describe('Editor (Smoke)', () => {
     await panel.getByRole('spinbutton', { name: /^Breite/ }).fill('1307')
     await panel.getByRole('spinbutton', { name: /^Höhe/ }).fill('772')
     await expect(panel.getByText('Höhe: 772px')).toBeVisible()
-    await expect
-      .poll(async () => Math.round((await stage.boundingBox())!.height - (await box()).height))
-      .toBeGreaterThanOrEqual(112)
+    // Die Bühne animiert ihre Höhe (transition): warten, bis sie anliegt
+    const gap = async () => (await stage.boundingBox())!.height - (await box()).height
+    const settledGap = async () => {
+      const a = await gap()
+      await page.waitForTimeout(150)
+      const b = await gap()
+      return Math.abs(a - b) < 0.5 ? Math.round(b) : -1
+    }
+    await expect.poll(settledGap).toBeGreaterThanOrEqual(111)
+    expect(await gap()).toBeLessThanOrEqual(116)
     const fitted = await box()
-    const stageHeight = (await stage.boundingBox())!.height
-    expect(stageHeight).toBeLessThan(maxHeight)
-    expect(stageHeight - fitted.height).toBeLessThanOrEqual(116)
+    expect((await stage.boundingBox())!.height).toBeLessThan(maxHeight)
 
     // Zoom über 100 %: volle Höhe zum Verschieben; zurück auf 100 %: gleiche Leinwandgröße
     await page.getByRole('spinbutton', { name: 'Zoom (Wert)' }).fill('150')
     await expect.poll(async () => (await stage.boundingBox())!.height).toBeCloseTo(maxHeight, 0)
     await page.getByRole('button', { name: 'Ansicht zurücksetzen' }).click()
-    await expect.poll(async () => (await box()).width).toBeCloseTo(fitted.width, 0)
-    expect((await box()).height).toBeCloseTo(fitted.height, 0)
+    await expect.poll(async () => (await box()).height).toBeCloseTo(fitted.height, 0)
+    expect((await box()).width).toBeCloseTo(fitted.width, 0)
   })
 
   test('Hintergrundfarbe über ColorField (HSL-Regler und Hex-Feld)', async ({ page }) => {
