@@ -16,9 +16,12 @@
   border-bottom: 1px solid var(--ds-border);
 }
 
-/* Auf dem Server steht die globale KodiniTools-Navigation darüber. */
+/* Auf dem Server steht die globale KodiniTools-Navigation darüber. z-index: auto,
+   weil der Kopf im Editor ein Flex-Element ist: dort wirkt z-index auch ohne
+   position und legte den Kopf (500) über die Dropdowns der Navigation (100/200). */
 body:has(.global-nav) .collage-site-header {
   position: static;
+  z-index: auto;
 }
 
 .collage-header-row,
