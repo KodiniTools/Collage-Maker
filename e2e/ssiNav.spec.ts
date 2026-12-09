@@ -70,3 +70,40 @@ test('Globale Navigation: ?lang=en markiert EN, obwohl DE gespeichert ist', asyn
   await expect(switcher.getByRole('button', { name: 'EN' })).toHaveCSS('background-color', GOLD)
   await expect(switcher.getByRole('button', { name: 'DE' })).not.toHaveClass(/active/)
 })
+
+/** Navigation mit geöffnetem Dropdown wie im echten Partial (Nav z 100, Menü z 200). */
+const NAV_DROPDOWN = `
+<nav class="global-nav sticky" aria-label="Hauptnavigation" style="position: sticky; top: 0; z-index: 100; height: 70px; background: #fff">
+  <div class="global-nav-dropdown" style="position: relative; margin-left: 700px; width: 280px">
+    <button type="button">Bildtools</button>
+    <div class="global-nav-dropdown-menu" style="position: absolute; top: 60px; left: 0; width: 280px; height: 300px; z-index: 200; background: #fff">
+      <a class="global-nav-dropdown-item" href="#" style="display: block; height: 300px">Bildkonverter</a>
+    </div>
+  </div>
+</nav>`
+
+for (const path of ['./', './editor', './faq', './blog'] as const) {
+  test(`Globale Navigation ${path}: Dropdown liegt über dem Collage-Kopf`, async ({ page }) => {
+    await page.route(/\/collagemaker\/[^.]*$/, async (route) => {
+      if (route.request().resourceType() !== 'document') return route.fallback()
+      const response = await route.fetch()
+      const html = (await response.text()).replace(
+        '<!--#include virtual="/partials/nav.html" -->',
+        NAV_DROPDOWN
+      )
+      await route.fulfill({ response, body: html })
+    })
+    await prepare(page, 'de')
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto(path)
+    const header = page.locator('.collage-site-header').first()
+    await expect(header).toBeVisible()
+
+    const box = (await header.boundingBox())!
+    const hit = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.className ?? '', [
+      800,
+      box.y + box.height / 2,
+    ] as const)
+    expect(hit).toContain('global-nav-dropdown-item')
+  })
+}
