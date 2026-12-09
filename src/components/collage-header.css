@@ -16,9 +16,13 @@
   border-bottom: 1px solid var(--ds-border);
 }
 
-/* Auf dem Server steht die globale KodiniTools-Navigation darüber. */
+/* Auf dem Server steht die globale KodiniTools-Navigation darüber.
+   z-index: auto ist nötig, weil die Kopfzeile im Editor ein Flex-Kind ist:
+   Flex-Kinder bilden mit z-index auch ohne position einen Stacking-Context
+   und lägen mit 500 über der Navigation (100) und deren Dropdowns. */
 body:has(.global-nav) .collage-site-header {
   position: static;
+  z-index: auto;
 }
 
 .collage-header-row,
