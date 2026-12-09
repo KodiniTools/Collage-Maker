@@ -1,0 +1,482 @@
+/*
+ * Editor im Konsolen-Look, Vorbild KodiniTools/Bildkonverter
+ * (src/styles/kodini-console-stage5.css, Commits 3dd4af5 und 3fa6b14).
+ * Variablen und Werte der Konsole (--eq-*) stammen von dort.
+ *
+ * Bewusste Ausnahme von den flachen Regeln der Komponenten: Konsole, Metallplatte
+ * und Goldknöpfe brauchen Verläufe, Farbwerte und eigene Schatten. Deshalb stehen sie
+ * hier in src/design-system/ (ausgenommen von designTokens.spec),
+ * und jede Regel ist auf #app .collage-editor bzw. #app #modal-portal begrenzt
+ * (geprüft in src/tests/editorConsole.spec.ts). Startseite, FAQ, Blog sowie
+ * globale Navigation und Footer bleiben unberührt. Schalter bleiben flach.
+ *
+ * Barrierefreiheit (WCAG 2.1 AA): Textpaare >= 4,5:1, Bedienelemente und Fokus >= 3:1.
+ * Fokusring im hellen Theme dunkelblau (#0058a0), weil Gold auf Weiss 3:1 nicht erreicht.
+ * Gefüllte Goldbuttons sind in beiden Themes helle Goldknöpfe: im dunklen Theme mit
+ * dunkler Schrift, im hellen Theme mit weisser Schrift und dunkler Kontur
+ * (Variante B wie im Bildkonverter, Entscheidung Kodini 2026-12-08). Weiss auf
+ * Hellgold erreicht als Farbpaar 4,5:1 nicht; die Kontur (#4a2f0a) hält die Schrift lesbar.
+ */
+
+/* ---------- Konsolen-Variablen (Werte aus dem Bildkonverter) ---------- */
+#app :is(.collage-editor, #modal-portal) {
+  --eq-console-bg: linear-gradient(180deg, #23262d, #16181d);
+  --eq-console-border: #3b4658;
+  --eq-console-text: #eef1f5;
+  --eq-console-muted: #a3acb9;
+  --eq-console-gold: #e9c27c;
+  --eq-console-btn: linear-gradient(180deg, #3c3f46, #2a2c31);
+  --eq-console-btn-hover: linear-gradient(180deg, #474b53, #33363c);
+  /* heller als im Bildkonverter (#727884), damit der Rand auch auf dem hellen
+     Ende der Bildschirm-Module 3:1 erreicht */
+  --eq-console-btn-border: #858b97;
+  --eq-console-btn-hover-border: #c4954a;
+  --eq-console-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  --eq-screen-bg: linear-gradient(180deg, #3a3c42, #26282d);
+  --eq-screen-border: #4a4d55;
+  --eq-lcd-bg: #151a22;
+  --eq-lcd-border: #0c0f14;
+  --eq-lcd-grid:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 11.11%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 25%);
+  --eq-knob-face: linear-gradient(180deg, #f7dca0 0%, #d9a856 38%, #b07a2c 62%, #e2b56a 100%);
+  --eq-knob-face-hover: linear-gradient(180deg, #fbe6b8 0%, #e2b56a 38%, #bd8838 62%, #ebc17c 100%);
+  --eq-knob-gold-side: linear-gradient(90deg, #f7dca0 0%, #d9a856 38%, #b07a2c 62%, #e2b56a 100%);
+  --eq-knob-border: #7a5218;
+  --eq-on-knob: #2a1a04;
+  --eq-knob-contour: 0 0 2px #4a2f0a, 0 1px 2px #4a2f0a, 0 0 1px #4a2f0a;
+  --eq-knob-icon-contour: drop-shadow(0 0 1px #4a2f0a) drop-shadow(0 1px 1px #4a2f0a);
+  --eq-rail-dark: #6b717c;
+  --eq-rail-blue: #2f8ae8;
+  --eq-plate-text: #1b2230;
+  --eq-plate-border: #5d6168;
+  --eq-metal-plate:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05) 0 1px,
+      rgba(0, 0, 0, 0.035) 1px 2px,
+      transparent 2px 4px
+    ),
+    linear-gradient(
+      90deg,
+      #8a8f97 0%,
+      #c9ccd1 18%,
+      #e9eaec 32%,
+      #b9bcc2 50%,
+      #dcdde0 66%,
+      #a6aab1 84%,
+      #8d9198 100%
+    );
+  --eq-focus: #69dce8;
+  --eq-plate-focus: #14213a;
+  --eq-active-bg: transparent;
+  --eq-danger: #fca5a5;
+}
+
+:root[data-theme='light'] #app :is(.collage-editor, #modal-portal) {
+  --eq-console-bg: linear-gradient(180deg, #ffffff, #f1efe9);
+  --eq-console-border: #b5ae9f;
+  --eq-console-text: #14213a;
+  --eq-console-muted: #3f4a60;
+  --eq-console-gold: #734d10;
+  --eq-console-btn: linear-gradient(180deg, #ffffff, #ece9e1);
+  --eq-console-btn-hover: linear-gradient(180deg, #ffffff, #e2ded3);
+  --eq-console-btn-border: #7d7767;
+  --eq-console-btn-hover-border: #8c6a33;
+  --eq-console-shadow: 0 24px 48px -28px rgba(40, 30, 10, 0.35);
+  --eq-screen-bg: linear-gradient(180deg, #f5f3ee, #e9e6de);
+  --eq-screen-border: #b5ae9f;
+  --eq-lcd-bg: #fdfcfa;
+  --eq-lcd-border: #b5ae9f;
+  --eq-lcd-grid:
+    repeating-linear-gradient(90deg, rgba(20, 33, 58, 0.05) 0 1px, transparent 1px 11.11%),
+    repeating-linear-gradient(0deg, rgba(20, 33, 58, 0.05) 0 1px, transparent 1px 25%);
+  /* Variante B wie im Bildkonverter: heller Goldknopf, weisse Schrift mit dunkler Kontur */
+  --eq-on-knob: #ffffff;
+  --eq-rail-dark: #5a6373;
+  --eq-rail-blue: #0f5aa8;
+  --eq-plate-text: #14213a;
+  --eq-plate-border: #8f96a1;
+  --eq-metal-plate:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.35) 0 1px,
+      rgba(0, 0, 0, 0.02) 1px 2px,
+      transparent 2px 4px
+    ),
+    linear-gradient(
+      90deg,
+      #dcdee2 0%,
+      #eeeff1 18%,
+      #f8f8f9 32%,
+      #e4e6e9 50%,
+      #f1f2f3 66%,
+      #e0e2e6 84%,
+      #dcdee2 100%
+    );
+  --eq-focus: #0058a0;
+  --eq-plate-focus: #0058a0;
+  --eq-active-bg: #f8ecd4;
+  --eq-danger: #a3221b;
+}
+
+/* Dunkles Theme: Tokens der Bedienelemente auf Konsolen-Grau statt Marineblau */
+:root:not([data-theme='light']) #app :is(.collage-editor, #modal-portal) .collage-console,
+:root:not([data-theme='light']) #app #modal-portal {
+  --ds-surface-0: #16181d;
+  --ds-surface-1: #151a22;
+  --ds-surface-2: #2a2c31;
+  --ds-surface-3: #33363c;
+  --ds-border: #3d4149;
+  --ds-border-strong: #727884;
+  --ds-text: #eef1f5;
+  --ds-text-2: #a3acb9;
+  --ds-text-3: #98a1ae;
+  --ds-accent: #e9c27c;
+  --ds-accent-hover: #f1d096;
+  --ds-accent-soft: rgba(233, 194, 124, 0.14);
+  --ds-danger: #fca5a5;
+}
+
+/* ---------- Konsole: Werkzeugleiste, Panels, Leinwand, Inspektor als ein Gerät ---------- */
+#app :is(.collage-editor, #modal-portal) .collage-console {
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--eq-console-border);
+  border-radius: 26px;
+  background: var(--eq-console-bg);
+  box-shadow:
+    var(--eq-console-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: var(--eq-console-text);
+}
+
+:root[data-theme='light'] #app :is(.collage-editor, #modal-portal) .collage-console {
+  box-shadow:
+    var(--eq-console-shadow),
+    inset 0 1px 0 #ffffff;
+}
+
+#app :is(.collage-editor, #modal-portal) :focus-visible {
+  outline: 2px solid var(--eq-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* ---------- Bildschirm-Module: Werkzeugleiste, Werkzeug-Panel, Leinwand, Inspektor ---------- */
+#app
+  :is(.collage-editor, #modal-portal)
+  :is(.collage-workspace-tools, .collage-tool-panel, .collage-workspace, .collage-inspector) {
+  border: 1px solid var(--eq-screen-border);
+  border-radius: 14px;
+  background: var(--eq-screen-bg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-theme='light']
+  #app
+  :is(.collage-editor, #modal-portal)
+  :is(.collage-workspace-tools, .collage-tool-panel, .collage-workspace, .collage-inspector) {
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+#app :is(.collage-editor, #modal-portal) :is(.collage-tool-panel, .collage-inspector) {
+  padding: 8px;
+}
+
+/* Abschnitte (UiPanel) in den Modulen: Display-Flächen */
+#app :is(.collage-editor, #modal-portal) :is(.collage-tool-panel, .collage-inspector) .ui-panel {
+  border: 1px solid var(--eq-lcd-border);
+  border-radius: 10px;
+  background: var(--eq-lcd-bg);
+  background-image: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+#app :is(.collage-editor, #modal-portal) .ui-panel__header {
+  border-color: var(--eq-screen-border);
+}
+
+#app :is(.collage-editor, #modal-portal) :is(.ui-panel__title, .collage-workspace-header h2) {
+  color: var(--eq-console-text);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Konsolen-Buttons ---------- */
+#app
+  :is(.collage-editor, #modal-portal)
+  :is(.ui-button--secondary, .ui-icon-button--secondary, .collage-workspace-tools button) {
+  border: 1px solid var(--eq-console-btn-border);
+  border-radius: 10px;
+  background: var(--eq-console-btn);
+  color: var(--eq-console-text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme='light']
+  #app
+  :is(.collage-editor, #modal-portal)
+  :is(.ui-button--secondary, .ui-icon-button--secondary, .collage-workspace-tools button) {
+  box-shadow: 0 1px 2px rgba(20, 33, 58, 0.12);
+}
+
+#app
+  :is(.collage-editor, #modal-portal)
+  :is(.ui-button--secondary, .ui-icon-button--secondary, .collage-workspace-tools button):hover:not(
+    :disabled
+  ) {
+  border-color: var(--eq-console-btn-hover-border);
+  background: var(--eq-console-btn-hover);
+  color: var(--eq-console-text);
+}
+
+/* Gewähltes Werkzeug: Goldrahmen wie der gewählte Reiter */
+#app :is(.collage-editor, #modal-portal) .collage-workspace-tools button[aria-pressed='true'] {
+  border-color: var(--eq-console-gold);
+  background: var(--eq-console-btn);
+  background-color: var(--eq-active-bg);
+  color: var(--eq-console-gold);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 1px rgba(233, 194, 124, 0.25);
+}
+
+:root[data-theme='light']
+  #app
+  :is(.collage-editor, #modal-portal)
+  .collage-workspace-tools
+  button[aria-pressed='true'] {
+  background: var(--eq-active-bg);
+  color: #5c3d0b;
+  box-shadow: inset 0 0 0 1px #734d10;
+}
+
+/* ---------- Gefüllte Hauptaktionen: heller Goldknopf ---------- */
+#app :is(.collage-editor, #modal-portal) :is(.ui-button--primary, .ui-icon-button--primary) {
+  border: 1px solid var(--eq-knob-border);
+  border-radius: 12px;
+  background: var(--eq-knob-face);
+  color: var(--eq-on-knob);
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+}
+
+#app
+  :is(.collage-editor, #modal-portal)
+  :is(.ui-button--primary, .ui-icon-button--primary):hover:not(:disabled) {
+  border-color: var(--eq-knob-border);
+  background: var(--eq-knob-face-hover);
+  color: var(--eq-on-knob);
+}
+
+:root[data-theme='light']
+  #app
+  :is(.collage-editor, #modal-portal)
+  :is(.ui-button--primary, .ui-icon-button--primary) {
+  box-shadow:
+    0 2px 4px rgba(20, 33, 58, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  text-shadow: var(--eq-knob-contour);
+}
+
+:root[data-theme='light']
+  #app
+  :is(.collage-editor, #modal-portal)
+  :is(.ui-button--primary, .ui-icon-button--primary)
+  svg {
+  filter: var(--eq-knob-icon-contour);
+}
+
+/* ---------- Inspektor-Reiter: gewählter Reiter mit Goldrahmen ---------- */
+#app :is(.collage-editor, #modal-portal) .collage-inspector-tabs {
+  border-color: var(--eq-screen-border);
+  background: none;
+}
+
+#app :is(.collage-editor, #modal-portal) .ui-segmented__option--active {
+  border: 1px solid var(--eq-console-gold);
+  border-radius: 8px;
+  background: var(--eq-console-btn);
+  background-color: var(--eq-active-bg);
+  color: var(--eq-console-gold);
+  box-shadow: 0 0 0 1px rgba(233, 194, 124, 0.25);
+}
+
+:root[data-theme='light'] #app :is(.collage-editor, #modal-portal) .ui-segmented__option--active {
+  background: var(--eq-active-bg);
+  color: #5c3d0b;
+  box-shadow: inset 0 0 0 1px #734d10;
+}
+
+/* ---------- Leinwand: Kopfzeile als Metallplatte, Bühne als Display mit Raster ---------- */
+#app :is(.collage-editor, #modal-portal) .collage-workspace {
+  padding: 8px;
+  overflow: hidden;
+}
+
+#app :is(.collage-editor, #modal-portal) .collage-workspace-header {
+  margin-bottom: 8px;
+  padding: 6px 16px;
+  border: 1px solid var(--eq-plate-border);
+  border-radius: 10px;
+  background: var(--eq-metal-plate);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme='light'] #app :is(.collage-editor, #modal-portal) .collage-workspace-header {
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 6px rgba(20, 33, 58, 0.12);
+}
+
+#app :is(.collage-editor, #modal-portal) .collage-workspace-header :is(h2, span) {
+  color: var(--eq-plate-text);
+}
+
+#app :is(.collage-editor, #modal-portal) .collage-workspace-stage {
+  border: 1px solid var(--eq-lcd-border);
+  border-radius: 10px;
+  background-color: var(--eq-lcd-bg);
+  background-image: var(--eq-lcd-grid);
+  background-size: auto;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+:root[data-theme='light'] #app :is(.collage-editor, #modal-portal) .collage-workspace-stage {
+  border: 1px dashed #7d7767;
+  box-shadow: none;
+}
+
+#app :is(.collage-editor, #modal-portal) .collage-thumbnail-bar {
+  border-color: var(--eq-screen-border);
+}
+
+/* ---------- Regler: blaue Schiene, goldener Schieberknopf ---------- */
+#app :is(.collage-editor, #modal-portal) .slider-field__range {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(
+    to right,
+    var(--eq-rail-dark) 0 var(--slider-fill-start, 0%),
+    var(--eq-rail-blue) var(--slider-fill-start, 0%) var(--slider-fill-end, 0%),
+    var(--eq-rail-dark) var(--slider-fill-end, 0%)
+  );
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.8),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme='light'] #app :is(.collage-editor, #modal-portal) .slider-field__range {
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+#app :is(.collage-editor, #modal-portal) .slider-field__range::-webkit-slider-thumb {
+  width: 11px;
+  height: 22px;
+  border: 1px solid var(--eq-knob-border);
+  border-radius: 3px;
+  background:
+    linear-gradient(#4a2f0ab3, #4a2f0ab3) center / 1px 14px no-repeat,
+    var(--eq-knob-gold-side);
+  box-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  cursor: grab;
+}
+
+#app :is(.collage-editor, #modal-portal) .slider-field__range::-moz-range-track {
+  background: transparent;
+}
+
+#app :is(.collage-editor, #modal-portal) .slider-field__range::-moz-range-thumb {
+  width: 11px;
+  height: 22px;
+  border: 1px solid var(--eq-knob-border);
+  border-radius: 3px;
+  background: var(--eq-knob-gold-side);
+  cursor: grab;
+}
+
+/* Zahlenfelder neben den Reglern: Wertanzeige in Gold */
+#app :is(.collage-editor, #modal-portal) .slider-field__num {
+  border-color: var(--eq-console-btn-border);
+  color: var(--eq-console-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Touch: größere Spur und größerer Schieber ---------- */
+@media (pointer: coarse) {
+  #app :is(.collage-editor, #modal-portal) .slider-field__range {
+    height: 8px;
+  }
+  #app :is(.collage-editor, #modal-portal) .slider-field__range::-webkit-slider-thumb {
+    width: 18px;
+    height: 28px;
+  }
+  #app :is(.collage-editor, #modal-portal) .slider-field__range::-moz-range-thumb {
+    width: 18px;
+    height: 28px;
+  }
+}
+
+/* ---------- Mehr Kontrast gewünscht: flache Flächen, kräftige Rahmen ---------- */
+@media (prefers-contrast: more) {
+  #app :is(.collage-editor, #modal-portal) {
+    --eq-console-bg: var(--ds-surface-0);
+    --eq-console-border: var(--ds-text);
+    --eq-console-btn: var(--ds-surface-0);
+    --eq-console-btn-hover: var(--ds-surface-2);
+    --eq-console-btn-border: var(--ds-text);
+    --eq-console-shadow: none;
+    --eq-screen-bg: var(--ds-surface-0);
+    --eq-screen-border: var(--ds-text);
+    --eq-lcd-bg: var(--ds-surface-0);
+    --eq-lcd-border: var(--ds-text);
+    --eq-lcd-grid: none;
+    --eq-metal-plate: #ffffff;
+    --eq-plate-text: #000000;
+    --eq-plate-border: var(--ds-text);
+    --eq-rail-dark: var(--ds-text-2);
+  }
+}
+
+/* ---------- Erzwungene Farben (Windows-Kontrastmodus) ---------- */
+@media (forced-colors: active) {
+  #app :is(.collage-editor, #modal-portal) .slider-field__range {
+    border: 1px solid CanvasText;
+  }
+  #app :is(.collage-editor, #modal-portal) .slider-field__range::-webkit-slider-thumb {
+    background: ButtonText;
+  }
+  #app
+    :is(.collage-editor, #modal-portal)
+    :is(.ui-segmented__option--active, .collage-workspace-tools button[aria-pressed='true']) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+/* ---------- Schmale Ansicht ---------- */
+@media (max-width: 560px) {
+  #app :is(.collage-editor, #modal-portal) .collage-console {
+    gap: 10px;
+    padding: 8px;
+    border-radius: 18px;
+  }
+}
+
+/* ---------- Bewegung reduzieren ---------- */
+@media (prefers-reduced-motion: reduce) {
+  #app
+    :is(.collage-editor, #modal-portal)
+    :is(.ui-button, .ui-icon-button, .collage-workspace-tools button) {
+    transition: none;
+  }
+}
