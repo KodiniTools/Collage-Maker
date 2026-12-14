@@ -1,0 +1,222 @@
+/*
+ * Gefüllte Gold-Buttons (Hellgold) – eine Regel für alle Seiten des Collage-Makers:
+ * Startseite, FAQ, Anleitung, Blog, Editor und seine Dialoge (#modal-portal) sowie die
+ * aktive Sprache der globalen SSI-Navigation (style.css).
+ *
+ * Werte identisch zu Kodinitools-Home PR #568 (--btn-gold-*), Goldstufen aus Alarmtool #119.
+ *  hell:   Hellgold-Verlauf, weisse Schrift mit geschlossener 1-px-Kontur #2a1a04, Rahmen #7a5218
+ *  dunkel: Hellgold-Verlauf, dunkle Schrift #2a1a04 ohne Kontur
+ * Kontraste prüft src/tests/buttonGold.spec.ts.
+ *
+ * Abzeichen (Schritt-Nummern), Schalter, Schieberegler und Fortschritt bleiben einfarbig
+ * (--collage-action in landing-tokens.css).
+ */
+
+:root {
+  --btn-gold-1: #f7e8c9;
+  --btn-gold-2: #ecd6ae;
+  --btn-gold-3: #dcba85;
+  --btn-gold-hover-1: #efdcb6;
+  --btn-gold-hover-2: #e0c290;
+  --btn-gold-hover-3: #d2a96b;
+  --btn-gold-active-1: #e0c290;
+  --btn-gold-active-2: #d2a96b;
+  --btn-gold-active-3: #cc9e5c;
+  --btn-gold-bg: linear-gradient(
+    180deg,
+    var(--btn-gold-1) 0%,
+    var(--btn-gold-2) 45%,
+    var(--btn-gold-3) 100%
+  );
+  --btn-gold-bg-hover: linear-gradient(
+    180deg,
+    var(--btn-gold-hover-1) 0%,
+    var(--btn-gold-hover-2) 45%,
+    var(--btn-gold-hover-3) 100%
+  );
+  --btn-gold-bg-active: linear-gradient(
+    180deg,
+    var(--btn-gold-active-1) 0%,
+    var(--btn-gold-active-2) 50%,
+    var(--btn-gold-active-3) 100%
+  );
+  --btn-gold-ink: #2a1a04;
+  --btn-gold-text: #ffffff;
+  --btn-gold-contour:
+    1px 0 0 var(--btn-gold-ink), -1px 0 0 var(--btn-gold-ink), 0 1px 0 var(--btn-gold-ink),
+    0 -1px 0 var(--btn-gold-ink), 1px 1px 0 var(--btn-gold-ink), -1px 1px 0 var(--btn-gold-ink),
+    1px -1px 0 var(--btn-gold-ink), -1px -1px 0 var(--btn-gold-ink);
+  --btn-gold-icon-contour: drop-shadow(1px 0 0 var(--btn-gold-ink))
+    drop-shadow(-1px 0 0 var(--btn-gold-ink)) drop-shadow(0 1px 0 var(--btn-gold-ink))
+    drop-shadow(0 -1px 0 var(--btn-gold-ink));
+  --btn-gold-border: #7a5218;
+  --btn-gold-focus: #0058a0;
+  --btn-gold-shadow: 0 2px 8px rgba(122, 82, 24, 0.22);
+  --btn-gold-shadow-active: inset 0 2px 4px rgba(42, 26, 4, 0.28);
+  --btn-gold-disabled-bg: #ece4d0;
+  --btn-gold-disabled-text: #5c4a2c;
+  --btn-gold-disabled-border: #8a7a5c;
+}
+
+/* Die Verläufe enthalten var(): im dunklen Block erneut deklariert, damit sie die
+   dunklen Stufen auflösen. */
+:root[data-theme='dark'] {
+  --btn-gold-1: #f1deba;
+  --btn-gold-2: #e3c798;
+  --btn-gold-3: #d3ab6f;
+  --btn-gold-hover-1: #e6cca0;
+  --btn-gold-hover-2: #d8b37a;
+  --btn-gold-hover-3: #cc9e5c;
+  --btn-gold-active-1: #d8b37a;
+  --btn-gold-active-2: #d0a464;
+  --btn-gold-active-3: #cc9e5c;
+  --btn-gold-bg: linear-gradient(
+    180deg,
+    var(--btn-gold-1) 0%,
+    var(--btn-gold-2) 45%,
+    var(--btn-gold-3) 100%
+  );
+  --btn-gold-bg-hover: linear-gradient(
+    180deg,
+    var(--btn-gold-hover-1) 0%,
+    var(--btn-gold-hover-2) 45%,
+    var(--btn-gold-hover-3) 100%
+  );
+  --btn-gold-bg-active: linear-gradient(
+    180deg,
+    var(--btn-gold-active-1) 0%,
+    var(--btn-gold-active-2) 50%,
+    var(--btn-gold-active-3) 100%
+  );
+  --btn-gold-text: #2a1a04;
+  --btn-gold-contour: none;
+  --btn-gold-icon-contour: none;
+  --btn-gold-border: #d3ab6f;
+  --btn-gold-focus: #f1deba;
+  --btn-gold-shadow: 0 6px 20px rgba(212, 162, 87, 0.22);
+  --btn-gold-disabled-bg: #3a3324;
+  --btn-gold-disabled-text: #cbbd9c;
+  --btn-gold-disabled-border: #6f6045;
+}
+
+/*
+ * Gold-Buttons: UiButton/UiIconButton „primary“ und der Editor-Link im Seitenkopf.
+ * Das vorangestellte `html` hebt die Regeln über die scoped Grundregeln der
+ * Komponenten (.ui-button[data-v-…]: Fläche, Fokus-Schatten, opacity bei disabled).
+ */
+html .ui-button.ui-button--primary,
+html .ui-icon-button.ui-icon-button--primary,
+html .collage-header-links .collage-editor-link:not([aria-current='page']) {
+  min-height: 44px;
+  border: 1px solid var(--btn-gold-border);
+  background-color: var(--btn-gold-2);
+  background-image: var(--btn-gold-bg);
+  color: var(--btn-gold-text);
+  text-shadow: var(--btn-gold-contour);
+  text-decoration: none;
+  box-shadow: var(--btn-gold-shadow);
+}
+
+html .ui-icon-button.ui-icon-button--primary {
+  min-width: 44px;
+}
+
+html .ui-button.ui-button--primary svg,
+html .ui-icon-button.ui-icon-button--primary svg,
+html .collage-header-links .collage-editor-link:not([aria-current='page']) svg {
+  filter: var(--btn-gold-icon-contour);
+}
+
+html .ui-button.ui-button--primary:hover:not(:disabled),
+html .ui-icon-button.ui-icon-button--primary:hover:not(:disabled),
+html .collage-header-links .collage-editor-link:not([aria-current='page']):hover {
+  border-color: var(--btn-gold-border);
+  background-color: var(--btn-gold-hover-2);
+  background-image: var(--btn-gold-bg-hover);
+  color: var(--btn-gold-text);
+}
+
+html .ui-button.ui-button--primary:active:not(:disabled),
+html .ui-icon-button.ui-icon-button--primary:active:not(:disabled),
+html .collage-header-links .collage-editor-link:not([aria-current='page']):active {
+  background-color: var(--btn-gold-active-2);
+  background-image: var(--btn-gold-bg-active);
+  box-shadow: var(--btn-gold-shadow-active);
+}
+
+html .ui-button.ui-button--primary:focus-visible,
+html .ui-icon-button.ui-icon-button--primary:focus-visible,
+html .collage-header-links .collage-editor-link:not([aria-current='page']):focus-visible {
+  outline: 3px solid var(--btn-gold-focus);
+  outline-offset: 3px;
+  box-shadow: var(--btn-gold-shadow);
+}
+
+html .ui-button.ui-button--primary:disabled,
+html .ui-button.ui-button--primary[aria-disabled='true'],
+html .ui-icon-button.ui-icon-button--primary:disabled {
+  opacity: 1;
+  border-style: dashed;
+  border-color: var(--btn-gold-disabled-border);
+  background-color: var(--btn-gold-disabled-bg);
+  background-image: none;
+  color: var(--btn-gold-disabled-text);
+  text-shadow: none;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+html .ui-button.ui-button--primary:disabled svg,
+html .ui-icon-button.ui-icon-button--primary:disabled svg {
+  filter: none;
+}
+
+/* Windows-Kontrastmodus: Systemfarben, Kontur und Verlauf entfallen, Rahmen bleibt sichtbar. */
+@media (forced-colors: active) {
+  html .ui-button.ui-button--primary,
+  html .ui-icon-button.ui-icon-button--primary,
+  html .collage-header-links .collage-editor-link:not([aria-current='page']) {
+    border-color: ButtonText;
+    background-image: none;
+    text-shadow: none;
+  }
+
+  html .ui-button.ui-button--primary svg,
+  html .ui-icon-button.ui-icon-button--primary svg,
+  html .collage-header-links .collage-editor-link:not([aria-current='page']) svg {
+    filter: none;
+  }
+}
+
+/* Aktive Sprache der globalen SSI-Navigation (ausserhalb von #app): hellgold wie die
+   Hauptbuttons. style.css macht alle Partial-Hintergründe transparent und setzt die
+   Textfarbe; :not(#kt-lang-active) und !important heben diese Regeln darüber. */
+body > :not(#app):not(script) .global-nav-lang-btn.active:not(#kt-lang-active) {
+  border: 1px solid var(--btn-gold-border) !important;
+  background-color: var(--btn-gold-2) !important;
+  background-image: var(--btn-gold-bg) !important;
+  color: var(--btn-gold-text) !important;
+  text-shadow: var(--btn-gold-contour) !important;
+}
+body > :not(#app):not(script) .global-nav-lang-btn.active:not(#kt-lang-active):hover {
+  background-color: var(--btn-gold-hover-2) !important;
+  background-image: var(--btn-gold-bg-hover) !important;
+}
+body > :not(#app):not(script) .global-nav-lang-btn.active:not(#kt-lang-active):focus-visible {
+  outline: 3px solid var(--btn-gold-focus) !important;
+  outline-offset: 3px !important;
+}
+@media (forced-colors: active) {
+  body > :not(#app):not(script) .global-nav-lang-btn.active:not(#kt-lang-active) {
+    border-color: ButtonText !important;
+    background-image: none !important;
+    text-shadow: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html .ui-button.ui-button--primary,
+  html .ui-icon-button.ui-icon-button--primary {
+    transition: none;
+  }
+}

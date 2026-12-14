@@ -76,14 +76,7 @@ body:has(.global-nav) .collage-site-header {
   color: var(--ds-text);
 }
 
-.collage-header-links .collage-editor-link:not([aria-current='page']) {
-  background: var(--collage-action) var(--collage-action-grad);
-  color: var(--collage-on-action);
-}
-
-.collage-header-links .collage-editor-link:not([aria-current='page']):hover {
-  background: var(--collage-action-hover) var(--collage-action-grad-hover);
-}
+/* Editor-Link (Gold-Button): design-system/gold-buttons.css */
 
 .collage-theme-toggle {
   border-color: var(--ds-border-strong);

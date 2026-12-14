@@ -61,20 +61,8 @@ describe('Konsolen-Look: Geltungsbereich und Einbindung', () => {
 })
 
 describe('Konsolen-Look: Kontraste (WCAG 2.1 AA)', () => {
-  it('dunkel: dunkle Schrift auf jedem Stopp des Goldknopfs >= 4,5:1', () => {
-    const stops = hexes(dark['--eq-knob-face'])
-    expect(stops).toHaveLength(4)
-    for (const stop of stops)
-      expect(contrastRatio(dark['--eq-on-knob'], stop)).toBeGreaterThanOrEqual(4.5)
-  })
-
-  it('hell: weisse Schrift auf dem Goldknopf trägt eine dunkle Kontur (>= 4,5:1 zu Weiss)', () => {
-    expect(light['--eq-on-knob']).toBe('#ffffff')
-    for (const c of hexes(dark['--eq-knob-contour'])) {
-      expect(contrastRatio('#ffffff', c)).toBeGreaterThanOrEqual(4.5)
-    }
-    expect(css).toMatch(/text-shadow: var\(--eq-knob-contour\)/)
-    expect(css).toMatch(/filter: var\(--eq-knob-icon-contour\)/)
+  it('Gold-Buttons stehen zentral in gold-buttons.css, nicht im Konsolen-Look', () => {
+    expect(css).not.toMatch(/ui-(icon-)?button--primary/)
   })
 
   it.each([
