@@ -121,10 +121,8 @@ describe('Hellgold-Buttons: Einbindung', () => {
     }
   })
 
-  it('aktive Sprache der SSI-Navigation nutzt die Hellgold-Tokens', () => {
-    expect(css).toMatch(
-      /\.global-nav-lang-btn\.active:not\(#kt-lang-active\) \{[^}]*background-image: var\(--btn-gold-bg\) !important;/
-    )
+  it('aktive Sprache der SSI-Navigation kommt nur zentral aus dem Home-Partial', () => {
+    expect(css).not.toContain('.global-nav-lang-btn')
   })
 
   it('Schalter bleiben einfarbig', () => {
