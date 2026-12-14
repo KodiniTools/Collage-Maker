@@ -53,15 +53,6 @@
   color: var(--ds-text-2);
 }
 
-.collage-landing .ui-button--primary {
-  background: var(--collage-action) var(--collage-action-grad);
-  color: var(--collage-on-action);
-}
-
-.collage-landing .ui-button--primary:hover:not(:disabled) {
-  background: var(--collage-action-hover) var(--collage-action-grad-hover);
-}
-
 .collage-landing .collage-hero-art {
   padding: clamp(7px, 1.2vw, 12px);
   border: 1px solid var(--ds-border-strong);

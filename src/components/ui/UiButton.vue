@@ -89,14 +89,9 @@
     cursor: not-allowed;
   }
 
+  /* Fläche, Schrift, Rahmen und Zustände: design-system/gold-buttons.css */
   .ui-button--primary {
-    background: var(--collage-action) var(--collage-action-grad);
-    color: var(--collage-on-action);
     font-weight: var(--ds-weight-semibold);
-  }
-
-  .ui-button--primary:hover:not(:disabled) {
-    background: var(--collage-action-hover) var(--collage-action-grad-hover);
   }
 
   .ui-button--secondary {

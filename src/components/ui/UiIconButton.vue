@@ -94,14 +94,7 @@
     background: var(--ds-surface-3);
   }
 
-  .ui-icon-button--primary {
-    background: var(--collage-action) var(--collage-action-grad);
-    color: var(--collage-on-action);
-  }
-
-  .ui-icon-button--primary:hover:not(:disabled) {
-    background: var(--collage-action-hover) var(--collage-action-grad-hover);
-  }
+  /* .ui-icon-button--primary: design-system/gold-buttons.css */
 
   .ui-icon-button--sm {
     width: var(--ds-control-sm);

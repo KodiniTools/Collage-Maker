@@ -281,19 +281,20 @@ test.describe('Editor (Smoke)', () => {
     await expect(dialog).toBeHidden()
   })
 
-  test('Konsolen-Look: Hauptbuttons als helle Goldknöpfe, Regler mit Füllstand, Dialog übernimmt die Knöpfe', async ({
+  test('Konsolen-Look: Hauptbuttons hellgold, Regler mit Füllstand, Dialog übernimmt die Knöpfe', async ({
     page,
   }) => {
-    // Helles Theme (Standard): heller Goldknopf, weisse Schrift mit dunkler Kontur
-    // (Variante B wie im Bildkonverter, siehe design-system/editor-console.css).
-    const KNOB = /linear-gradient\(rgb\(247, 220, 160\) 0%, rgb\(217, 168, 86\) 38%/
+    // Helles Theme (Standard): Hellgold-Verlauf, weisse Schrift mit 1-px-Kontur #2a1a04
+    // und Rahmen #7a5218 (design-system/gold-buttons.css, Werte wie Kodinitools-Home #568).
+    const KNOB = /linear-gradient\(rgb\(247, 232, 201\) 0%, rgb\(236, 214, 174\) 45%/
     const WHITE = 'rgb(255, 255, 255)'
-    const CONTOUR = /rgb\(74, 47, 10\)/
+    const CONTOUR = /rgb\(42, 26, 4\) 1px 0px 0px/
 
     const pick = page.getByRole('button', { name: 'Bilder auswählen' })
     await expect(pick).toHaveCSS('background-image', KNOB)
     await expect(pick).toHaveCSS('color', WHITE)
     await expect(pick).toHaveCSS('text-shadow', CONTOUR)
+    await expect(pick).toHaveCSS('border-top-color', 'rgb(122, 82, 24)')
 
     const slider = page
       .getByRole('region', { name: 'Canvas-Größe' })
@@ -307,6 +308,20 @@ test.describe('Editor (Smoke)', () => {
       .getByRole('button', { name: 'Speichern', exact: true })
     await expect(save).toHaveCSS('background-image', KNOB)
     await expect(save).toHaveCSS('color', WHITE)
+  })
+
+  test('Dunkles Theme: Hauptbuttons hellgold mit dunkler Schrift ohne Kontur', async ({ page }) => {
+    // läuft nach dem Init-Skript aus beforeEach und überschreibt dessen helles Theme
+    await page.addInitScript(() => localStorage.setItem('theme', 'dark'))
+    await page.reload()
+    const pick = page.getByRole('button', { name: 'Bilder auswählen' })
+    await expect(pick).toHaveCSS(
+      'background-image',
+      /linear-gradient\(rgb\(241, 222, 186\) 0%, rgb\(227, 199, 152\) 45%/
+    )
+    await expect(pick).toHaveCSS('color', 'rgb(42, 26, 4)')
+    await expect(pick).toHaveCSS('text-shadow', 'none')
+    expect((await pick.boundingBox())!.height).toBeGreaterThanOrEqual(44)
   })
 
   test('Editor nutzt den Seitenverlauf und durchgehend Schriftgewicht 400, auch im Dialog', async ({

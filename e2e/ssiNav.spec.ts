@@ -35,12 +35,13 @@ async function withGlobalNav(page: Page) {
   })
 }
 
-const GOLD = 'rgb(143, 99, 32)'
-const WHITE = 'rgb(255, 255, 255)'
+// Hellgold (--btn-gold-2): hell #ecd6ae mit weisser Schrift, dunkel #e3c798 mit #2a1a04
+const GOLD = { light: 'rgb(236, 214, 174)', dark: 'rgb(227, 199, 152)' } as const
+const TEXT = { light: 'rgb(255, 255, 255)', dark: 'rgb(42, 26, 4)' } as const
 
 for (const theme of ['light', 'dark'] as const) {
   for (const path of ['./', './editor'] as const) {
-    test(`Globale Navigation ${path} · ${theme}: aktive Sprache dunkelgold`, async ({ page }) => {
+    test(`Globale Navigation ${path} · ${theme}: aktive Sprache hellgold`, async ({ page }) => {
       await withGlobalNav(page)
       await prepare(page, 'de', theme)
       await page.goto(path)
@@ -51,8 +52,8 @@ for (const theme of ['light', 'dark'] as const) {
       const de = switcher.getByRole('button', { name: 'DE' })
       const en = switcher.getByRole('button', { name: 'EN' })
       await expect(de).toHaveClass(/active/)
-      await expect(de).toHaveCSS('background-color', GOLD)
-      await expect(de).toHaveCSS('color', WHITE)
+      await expect(de).toHaveCSS('background-color', GOLD[theme])
+      await expect(de).toHaveCSS('color', TEXT[theme])
       await expect(en).not.toHaveClass(/active/)
       await expect(en).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
     })
@@ -67,7 +68,10 @@ test('Globale Navigation: ?lang=en markiert EN, obwohl DE gespeichert ist', asyn
 
   const switcher = page.getByRole('group', { name: 'Sprache wählen' })
   await expect(switcher.getByRole('button', { name: 'EN' })).toHaveClass(/active/)
-  await expect(switcher.getByRole('button', { name: 'EN' })).toHaveCSS('background-color', GOLD)
+  await expect(switcher.getByRole('button', { name: 'EN' })).toHaveCSS(
+    'background-color',
+    GOLD.light
+  )
   await expect(switcher.getByRole('button', { name: 'DE' })).not.toHaveClass(/active/)
 })
 
