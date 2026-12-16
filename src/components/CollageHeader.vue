@@ -23,7 +23,7 @@
 <template>
   <div class="collage-header">
     <div class="collage-shell collage-header-row">
-      <span class="collage-header-title">Collage Maker</span>
+      <span class="collage-header-title">{{ t('nav.brand') }}</span>
       <nav class="collage-header-links" :aria-label="t('nav.label')">
         <RouterLink
           v-for="link in links"

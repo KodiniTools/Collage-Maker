@@ -37,6 +37,7 @@ const de = {
     backToHome: 'Zurück zur Startseite',
   },
   nav: {
+    brand: 'Fotocollage',
     label: 'Collage-Maker-Navigation',
     switchToLight: 'Helles Design',
     switchToDark: 'Dunkles Design',
@@ -62,19 +63,19 @@ const de = {
     hero: {
       lede: 'Deine Fotos. Eine Collage.',
       collageAlt: 'Reisecollage aus sechs Motiven mit Alpen, Strand und Stadtansichten',
-      demo: 'Collage Maker im Einsatz',
-      title: 'Fotocollage erstellen – kostenlos online',
+      demo: 'Fotocollage im Einsatz',
+      title: 'Fotocollage erstellen – direkt im Browser, kostenlos und ohne Anmeldung',
       titleLead: 'Fotocollage erstellen –',
-      titleAccent: 'kostenlos online',
+      titleAccent: 'direkt im Browser, kostenlos und ohne Anmeldung',
       subtitle:
-        'Kostenlos, direkt im Browser, ohne Upload auf Server. Deine Bilder bleiben privat auf deinem Gerät.',
+        'Kombiniere deine Fotos in 14 Layout-Vorlagen wie Raster, Magazin, Spotlight oder Mauerwerk. Passe Farben, Rahmen und Texte an und speichere deine Collage als PNG, JPEG oder WebP – alle Bilder bleiben lokal auf deinem Gerät.',
     },
     cta: 'Jetzt Collage erstellen',
     heroFeatures: {
       layouts: {
-        title: '14 professionelle Layouts',
+        title: '14 Layout-Vorlagen',
         description:
-          'Von klassischen Rastern bis zu kreativen Mosaiken. Wähle aus 14 verschiedenen Layouts wie Grid, Magazine, Spotlight, Masonry und mehr.',
+          'Von klassischen Rastern bis zu Mosaiken: Wähle aus 14 Layouts wie Raster, Magazin, Spotlight, Mauerwerk und mehr.',
       },
       editing: {
         title: 'Umfangreiche Bildbearbeitung',
@@ -89,11 +90,11 @@ const de = {
     },
     allFeatures: {
       title: 'Alle Funktionen im Überblick',
-      subtitle: 'Ein vollständiges Werkzeug für professionelle Foto-Collagen - direkt im Browser',
+      subtitle: 'Alle Werkzeuge für deine Fotocollage – direkt im Browser',
       items: {
         layouts: {
           title: '14 Layouts',
-          description: 'Grid, Magazine, Spotlight, Masonry, Diagonal, Panorama und mehr',
+          description: 'Raster, Magazin, Spotlight, Mauerwerk, Diagonal, Panorama und mehr',
         },
         editing: {
           title: 'Bildbearbeitung',
@@ -112,7 +113,7 @@ const de = {
           description: 'Rahmen, Schatten, abgerundete Ecken und Bildfilter',
         },
         export: {
-          title: 'Flexible Exports',
+          title: 'Flexibler Export',
           description: 'PNG, JPEG oder WebP mit einstellbarer Qualität',
         },
         templates: {
@@ -127,10 +128,11 @@ const de = {
     },
     howItWorks: {
       title: "So einfach funktioniert's",
-      subtitle: 'In nur drei Schritten zur perfekten Foto-Collage',
+      subtitle: 'In drei Schritten zur eigenen Fotocollage',
       step1: {
-        title: 'Bilder hochladen',
-        description: 'Ziehe deine Bilder per Drag & Drop oder wähle sie aus deinem Ordner',
+        title: 'Bilder auswählen',
+        description:
+          'Ziehe deine Fotos per Drag & Drop in den Editor oder wähle sie direkt auf deinem Gerät aus',
       },
       step2: {
         title: 'Layout wählen & anpassen',
@@ -143,7 +145,59 @@ const de = {
     },
     bottomCta: {
       title: 'Bereit loszulegen?',
-      subtitle: 'Erstelle jetzt deine erste Collage - kostenlos und ohne Registrierung.',
+      subtitle: 'Erstelle jetzt deine erste Fotocollage – kostenlos und ohne Registrierung.',
+    },
+    faq: {
+      title: 'Häufige Fragen',
+      more: 'Alle Fragen und Antworten',
+      items: {
+        format: {
+          question: 'Welches Exportformat (PNG, JPEG oder WebP) soll ich wählen?',
+          answer:
+            'Wähle PNG für verlustfreie Qualität und gestochen scharfe Schriften oder Rahmen – ideal zum Drucken. JPEG erzeugt kleinere Dateien bei reinen Fotocollagen, während WebP die beste Kombination aus hoher Bildqualität und geringer Dateigröße für Websites und Messenger bietet. Für einen durchsichtigen Hintergrund gibt es PNG mit Transparenz, für den Druck zusätzlich PDF.',
+        },
+        templates: {
+          question: 'Wie funktioniert das Speichern eigener Vorlagen?',
+          answer:
+            'Wenn du regelmäßig Collagen im selben Stil (z. B. für Social Media, Produktübersichten oder Fotobücher) erstellst, kannst du dein aktuelles Layout samt Bildern, Rahmen, Hintergrundfarbe und Textstilen als Vorlage sichern und beim nächsten Projekt direkt wieder laden. Die Vorlage wird nur in deinem Browser gespeichert.',
+        },
+        batch: {
+          question: 'Kann ich mehrere Bilder in der Collage gleichzeitig anpassen?',
+          answer:
+            'Ja. Über die Batch-Funktion wendest du Helligkeit, Kontrast, Sättigung, Rahmen oder abgerundete Ecken auf alle ausgewählten Bilder gleichzeitig an, statt jedes Foto einzeln nachzubearbeiten.',
+        },
+        upload: {
+          question: 'Werden meine Fotos auf einen Server hochgeladen?',
+          answer:
+            'Nein. Alle Bilder werden lokal in deinem Browser verarbeitet und zusammengesetzt. Zwischenstände und Vorlagen speichert der Browser nur auf deinem Gerät. Deine Fotos verlassen dein Gerät nicht.',
+        },
+        free: {
+          question: 'Ist die Fotocollage kostenlos und ohne Wasserzeichen nutzbar?',
+          answer:
+            'Ja. Du nutzt alle 14 Layouts, Textwerkzeuge und Exportformate kostenlos, ohne Registrierung und ohne fremdes Wasserzeichen auf deinen Bildern.',
+        },
+      },
+    },
+    relatedTools: {
+      title: 'Passende Bildwerkzeuge',
+      subtitle: 'Weitere kostenlose KodiniTools für deine Fotos',
+      items: {
+        batchImageEditor: {
+          title: 'Bildserie bearbeiten',
+          description:
+            'Passe Größe, Zuschnitt oder Wasserzeichen deiner Fotos an, bevor du sie in die Collage einfügst.',
+        },
+        imageConverter: {
+          title: 'Bildkonverter',
+          description:
+            'Wandle fertige Collagen oder Einzelbilder schnell zwischen PNG, JPG, WebP und weiteren Formaten um.',
+        },
+        colorExtractor: {
+          title: 'Kodini Farbextraktor',
+          description:
+            'Lies passende Hintergrund- und Rahmenfarben (HEX, RGB, HSL) direkt aus deinen Lieblingsfotos aus.',
+        },
+      },
     },
   },
   editor: {

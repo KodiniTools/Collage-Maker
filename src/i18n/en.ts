@@ -35,6 +35,7 @@ const en: LocaleMessages = {
     backToHome: 'Back to Home',
   },
   nav: {
+    brand: 'Collage Maker',
     label: 'Collage Maker navigation',
     switchToLight: 'Light theme',
     switchToDark: 'Dark theme',
@@ -69,9 +70,9 @@ const en: LocaleMessages = {
     cta: 'Create Collage Now',
     heroFeatures: {
       layouts: {
-        title: '14 Professional Layouts',
+        title: '14 Layout Templates',
         description:
-          'From classic grids to creative mosaics. Choose from 14 different layouts like Grid, Magazine, Spotlight, Masonry and more.',
+          'From classic grids to mosaics: choose from 14 layouts like Grid, Magazine, Spotlight, Masonry and more.',
       },
       editing: {
         title: 'Comprehensive Image Editing',
@@ -86,7 +87,7 @@ const en: LocaleMessages = {
     },
     allFeatures: {
       title: 'All Features at a Glance',
-      subtitle: 'A complete tool for professional photo collages - directly in your browser',
+      subtitle: 'Every tool for your photo collage – directly in your browser',
       items: {
         layouts: {
           title: '14 Layouts',
@@ -124,10 +125,10 @@ const en: LocaleMessages = {
     },
     howItWorks: {
       title: 'How It Works',
-      subtitle: 'Create the perfect photo collage in just three steps',
+      subtitle: 'Your own photo collage in three steps',
       step1: {
-        title: 'Upload Images',
-        description: 'Drag and drop your images or select them from your folder',
+        title: 'Select Images',
+        description: 'Drag and drop your photos into the editor or pick them right on your device',
       },
       step2: {
         title: 'Choose Layout & Customize',
@@ -140,7 +141,59 @@ const en: LocaleMessages = {
     },
     bottomCta: {
       title: 'Ready to Get Started?',
-      subtitle: 'Create your first collage now - free and without registration.',
+      subtitle: 'Create your first collage now – free and without registration.',
+    },
+    faq: {
+      title: 'Frequently Asked Questions',
+      more: 'All questions and answers',
+      items: {
+        format: {
+          question: 'Which export format (PNG, JPEG or WebP) should I choose?',
+          answer:
+            'Choose PNG for lossless quality and crisp text or borders – ideal for printing. JPEG creates smaller files for pure photo collages, while WebP offers the best balance of high image quality and small file size for websites and messengers. For a see-through background there is PNG with transparency, and PDF for printing.',
+        },
+        templates: {
+          question: 'How does saving my own templates work?',
+          answer:
+            'If you regularly create collages in the same style (e.g. for social media, product overviews or photo books), you can save your current layout including images, borders, background color and text styles as a template and load it again for your next project. The template is stored only in your browser.',
+        },
+        batch: {
+          question: 'Can I adjust several images in the collage at once?',
+          answer:
+            'Yes. With batch editing you apply brightness, contrast, saturation, borders or rounded corners to all selected images at once instead of editing each photo separately.',
+        },
+        upload: {
+          question: 'Are my photos uploaded to a server?',
+          answer:
+            'No. All images are processed and combined locally in your browser. Drafts and templates are stored by the browser on your device only. Your photos never leave your device.',
+        },
+        free: {
+          question: 'Is the photo collage free and without a watermark?',
+          answer:
+            'Yes. You can use all 14 layouts, text tools and export formats for free, without registration and without any third-party watermark on your images.',
+        },
+      },
+    },
+    relatedTools: {
+      title: 'Related Image Tools',
+      subtitle: 'More free KodiniTools for your photos',
+      items: {
+        batchImageEditor: {
+          title: 'Batch Image Editor',
+          description:
+            'Adjust size, cropping or watermarks of your photos before adding them to the collage.',
+        },
+        imageConverter: {
+          title: 'Image Converter',
+          description:
+            'Quickly convert finished collages or single images between PNG, JPG, WebP and other formats.',
+        },
+        colorExtractor: {
+          title: 'Kodini Color Extractor',
+          description:
+            'Pick matching background and border colors (HEX, RGB, HSL) straight from your favorite photos.',
+        },
+      },
     },
   },
   editor: {
