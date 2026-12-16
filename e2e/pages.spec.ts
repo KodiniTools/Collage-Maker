@@ -5,7 +5,7 @@ const PAGES: ReadonlyArray<{ path: string; heading: Record<Locale, string> }> = 
   {
     path: './',
     heading: {
-      de: 'Fotocollage erstellen – kostenlos online',
+      de: 'Fotocollage erstellen – direkt im Browser, kostenlos und ohne Anmeldung',
       en: 'Photo Collage Maker – Free Online',
     },
   },

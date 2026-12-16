@@ -119,3 +119,37 @@
     transform: none;
   }
 }
+
+/* FAQ-Block und passende KodiniTools (Startseite) */
+.collage-landing .collage-faq-item summary {
+  cursor: pointer;
+  list-style-position: inside;
+  border-radius: var(--ds-radius-lg);
+}
+
+.collage-landing .collage-faq-item summary:focus-visible,
+.collage-landing .collage-related-tool:focus-visible,
+.collage-landing .collage-landing-link:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.collage-landing .collage-faq-item[open] summary {
+  padding-block-end: 8px;
+}
+
+.collage-landing .collage-landing-link {
+  color: var(--ds-link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.collage-landing .collage-landing-link:hover {
+  color: var(--ds-accent);
+}
+
+.collage-landing .collage-related-tool {
+  text-decoration: none;
+  border-radius: var(--ds-radius-lg);
+}

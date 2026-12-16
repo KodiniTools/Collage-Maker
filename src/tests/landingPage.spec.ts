@@ -43,12 +43,52 @@ describe('LandingPage (Design-Umbau Etappe 1)', () => {
     const wrapper = await mountLanding()
     const h1 = wrapper.find('.collage-hero h1')
     expect(h1.find('.collage-hero-title-lead').text()).toBe('Fotocollage erstellen –')
-    expect(h1.find('.collage-hero-title-accent').text()).toBe('kostenlos online')
+    expect(h1.find('.collage-hero-title-accent').text()).toBe(
+      'direkt im Browser, kostenlos und ohne Anmeldung'
+    )
     expect(h1.text().replace(/\s+/g, ' ')).toBe(i18n.global.t('landing.hero.title'))
   })
 
   it('führt mit dem Hauptbutton in den Editor', async () => {
     const wrapper = await mountLanding()
     expect(wrapper.find('.collage-hero a.ui-button--primary').attributes('href')).toBe('/editor')
+  })
+
+  it('verspricht keinen Upload: Schritt 1 heißt „Bilder auswählen“', async () => {
+    const wrapper = await mountLanding()
+    const text = wrapper.text()
+    expect(text).toContain('Bilder auswählen')
+    expect(text).not.toContain('Bilder hochladen')
+  })
+
+  it('nennt das Werkzeug auf der deutschen Seite einheitlich „Fotocollage“', async () => {
+    const wrapper = await mountLanding()
+    expect(wrapper.find('.collage-header-title').text()).toBe('Fotocollage')
+    expect(wrapper.text()).not.toContain('Collage Maker')
+    expect(wrapper.text()).not.toMatch(/\s-\s/)
+  })
+
+  it('zeigt fünf FAQ-Einträge und verlinkt die FAQ-Seite', async () => {
+    const wrapper = await mountLanding()
+    const faq = wrapper.find('.collage-landing-faq')
+    expect(faq.findAll('details')).toHaveLength(5)
+    expect(faq.findAll('summary').map((s) => s.text())).toContain(
+      'Werden meine Fotos auf einen Server hochgeladen?'
+    )
+    expect(faq.find('a.collage-landing-link').attributes('href')).toBe('/faq')
+  })
+
+  it('verlinkt drei passende KodiniTools vor dem Abschlussblock', async () => {
+    const wrapper = await mountLanding()
+    const links = wrapper.findAll('.collage-related-tools a').map((a) => a.attributes('href'))
+    expect(links).toEqual([
+      'https://kodinitools.com/bilderseriebearbeiten/',
+      'https://kodinitools.com/bildkonverter/',
+      'https://kodinitools.com/kodini-color-extractor/',
+    ])
+    const html = wrapper.html()
+    expect(html.indexOf('collage-related-tools')).toBeGreaterThan(
+      html.indexOf('collage-landing-faq')
+    )
   })
 })

@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
+  import { RouterLink } from 'vue-router'
   import { UiButton } from '@/components/ui'
   import CollageHeader from '@/components/CollageHeader.vue'
   import './landing.css'
@@ -29,6 +30,15 @@
     'templates',
     'privacy',
   ]
+
+  const faqItems = ['format', 'templates', 'batch', 'upload', 'free'] as const
+
+  // Absolute URLs wie in der globalen SSI-Navigation (andere Apps auf kodinitools.com).
+  const relatedTools = [
+    { key: 'batchImageEditor', href: 'https://kodinitools.com/bilderseriebearbeiten/' },
+    { key: 'imageConverter', href: 'https://kodinitools.com/bildkonverter/' },
+    { key: 'colorExtractor', href: 'https://kodinitools.com/kodini-color-extractor/' },
+  ] as const
 </script>
 
 <template>
@@ -190,6 +200,69 @@
             </p>
           </div>
         </div>
+      </section>
+
+      <!-- FAQ -->
+      <section
+        class="collage-landing-faq container mx-auto px-4 py-10 sm:py-20 border-t border-line"
+        aria-labelledby="landing-faq-title"
+      >
+        <h2
+          id="landing-faq-title"
+          class="text-xl sm:text-2xl font-bold text-center text-ink mb-8 sm:mb-12"
+        >
+          {{ t('landing.faq.title') }}
+        </h2>
+        <div class="max-w-3xl mx-auto space-y-3">
+          <details
+            v-for="item in faqItems"
+            :key="item"
+            class="collage-faq-item border border-line rounded-lg bg-surface-1"
+          >
+            <summary class="px-4 py-3 sm:px-6 sm:py-4 font-semibold text-ink">
+              {{ t(`landing.faq.items.${item}.question`) }}
+            </summary>
+            <p class="px-4 pb-4 sm:px-6 sm:pb-5 text-ink-2">
+              {{ t(`landing.faq.items.${item}.answer`) }}
+            </p>
+          </details>
+        </div>
+        <p class="text-center mt-6">
+          <RouterLink to="/faq" class="collage-landing-link">{{
+            t('landing.faq.more')
+          }}</RouterLink>
+        </p>
+      </section>
+
+      <!-- Related KodiniTools -->
+      <section
+        class="collage-related-tools container mx-auto px-4 py-10 sm:py-20 border-t border-line"
+        aria-labelledby="landing-related-title"
+      >
+        <h2
+          id="landing-related-title"
+          class="text-xl sm:text-2xl font-bold text-center text-ink mb-4"
+        >
+          {{ t('landing.relatedTools.title') }}
+        </h2>
+        <p class="text-center text-ink-2 mb-8 sm:mb-12 max-w-2xl mx-auto">
+          {{ t('landing.relatedTools.subtitle') }}
+        </p>
+        <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-6 max-w-5xl mx-auto">
+          <li v-for="tool in relatedTools" :key="tool.key">
+            <a
+              :href="tool.href"
+              class="collage-related-tool block h-full bg-surface-1 rounded-lg p-4 sm:p-5 border border-line hover:border-line-strong transition-colors"
+            >
+              <h3 class="text-lg font-semibold text-ink mb-2">
+                {{ t(`landing.relatedTools.items.${tool.key}.title`) }}
+              </h3>
+              <p class="text-sm text-ink-2">
+                {{ t(`landing.relatedTools.items.${tool.key}.description`) }}
+              </p>
+            </a>
+          </li>
+        </ul>
       </section>
 
       <!-- Bottom CTA -->
