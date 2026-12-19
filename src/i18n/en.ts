@@ -670,6 +670,38 @@ const en: LocaleMessages = {
         name: 'YouTube Thumbnail',
         description: 'Optimized for YouTube thumbnails (1280x720)',
       },
+      instagramPortrait: {
+        name: 'Instagram Portrait (4:5)',
+        description: 'Instagram portrait posts (1080x1350)',
+      },
+      instagramPortrait34: {
+        name: 'Instagram Portrait (3:4)',
+        description: 'Instagram 3:4 posts (1080x1440)',
+      },
+      facebookPost: {
+        name: 'Facebook Post (Landscape)',
+        description: 'Facebook posts and link preview images (1200x630)',
+      },
+      linkedinBanner: {
+        name: 'LinkedIn Profile Banner',
+        description: 'Background image for LinkedIn profiles (1584x396)',
+      },
+      xPost: {
+        name: 'X Post (Landscape)',
+        description: 'Images for posts on X (1600x900)',
+      },
+      xHeader: {
+        name: 'X Header',
+        description: 'Header image for X profiles (1500x500)',
+      },
+      pinterestPin: {
+        name: 'Pinterest Pin',
+        description: 'Portrait format for Pinterest pins (1000x1500)',
+      },
+      youtubeBanner: {
+        name: 'YouTube Channel Banner',
+        description: 'Banner for YouTube channels (2560x1440)',
+      },
       grid2x2: {
         name: '2x2 Grid',
         description: 'Simple 2x2 image grid',
@@ -677,6 +709,14 @@ const en: LocaleMessages = {
       grid3x3: {
         name: '3x3 Grid',
         description: '3x3 image grid for many pictures',
+      },
+      voucher: {
+        name: 'Voucher (DL)',
+        description: 'Landscape voucher 210x99 mm for printing (2480x1169)',
+      },
+      invitation: {
+        name: 'Invitation (A6)',
+        description: 'Portrait invitation 105x148 mm for printing (1240x1748)',
       },
     },
   },
