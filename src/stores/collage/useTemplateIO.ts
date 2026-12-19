@@ -4,6 +4,8 @@ import { urlToCompressedDataUrl } from '@/utils/imageCompression'
 import type { CollageContext } from './context'
 import { createDefaultBackgroundImage } from './defaults'
 import { DEFAULT_IMAGE_GAP } from '@/lib/layouts'
+import { buildPlaceholderTexts } from '@/lib/templatePlaceholders'
+import { i18n } from '@/i18n'
 
 /** Vorlagen: aktuelle Collage als Vorlage speichern und Vorlagen laden. */
 export function useTemplateIO(ctx: CollageContext) {
@@ -171,6 +173,18 @@ export function useTemplateIO(ctx: CollageContext) {
       // die Arbeit ohne Verlust weitergeht. Nur das Layout auf die vorhandenen
       // Bilder neu anwenden (skipUndo, Snapshot wurde bereits erstellt).
       ctx.reapplyLayout()
+
+      // Übersetzte Platzhaltertexte (z. B. „Gutschein“) zusätzlich einfügen,
+      // über allen vorhandenen Ebenen. Rückgängig über den Snapshot oben.
+      const placeholders = Array.isArray(state.placeholderTexts) ? state.placeholderTexts : []
+      if (placeholders.length > 0) {
+        const topZ = Math.max(
+          0,
+          ...images.value.map((img) => img.zIndex),
+          ...texts.value.map((txt) => txt.zIndex)
+        )
+        texts.value.push(...buildPlaceholderTexts(placeholders, (key) => i18n.global.t(key), topZ))
+      }
     }
   }
 

@@ -154,8 +154,8 @@
       "createdAt": 1699564800000,
       "collageState": {
         "settings": {
-          "width": 820,
-          "height": 312,
+          "width": 851,
+          "height": 315,
           "backgroundColor": "#ffffff",
           "backgroundImage": {
             "url": null,
@@ -519,7 +519,36 @@
           "gridSize": 20
         },
         "images": [],
-        "texts": []
+        "texts": [],
+        "placeholderTexts": [
+          {
+            "textKey": "templates.placeholderTexts.voucher.title",
+            "x": 1860,
+            "y": 380,
+            "fontSize": 200,
+            "fontFamily": "Zodiak Bold",
+            "color": "#14234b",
+            "textAlign": "center"
+          },
+          {
+            "textKey": "templates.placeholderTexts.voucher.subtitle",
+            "x": 1860,
+            "y": 600,
+            "fontSize": 96,
+            "fontFamily": "Satoshi Regular",
+            "color": "#14234b",
+            "textAlign": "center"
+          },
+          {
+            "textKey": "templates.placeholderTexts.voucher.details",
+            "x": 1860,
+            "y": 820,
+            "fontSize": 64,
+            "fontFamily": "Satoshi Regular",
+            "color": "#56607a",
+            "textAlign": "center"
+          }
+        ]
       }
     },
     {
@@ -548,7 +577,36 @@
           "gridSize": 20
         },
         "images": [],
-        "texts": []
+        "texts": [],
+        "placeholderTexts": [
+          {
+            "textKey": "templates.placeholderTexts.invitation.title",
+            "x": 620,
+            "y": 1120,
+            "fontSize": 150,
+            "fontFamily": "Zodiak Bold",
+            "color": "#14234b",
+            "textAlign": "center"
+          },
+          {
+            "textKey": "templates.placeholderTexts.invitation.subtitle",
+            "x": 620,
+            "y": 1290,
+            "fontSize": 72,
+            "fontFamily": "Satoshi Regular",
+            "color": "#14234b",
+            "textAlign": "center"
+          },
+          {
+            "textKey": "templates.placeholderTexts.invitation.details",
+            "x": 620,
+            "y": 1430,
+            "fontSize": 56,
+            "fontFamily": "Satoshi Regular",
+            "color": "#56607a",
+            "textAlign": "center"
+          }
+        ]
       }
     }
   ]

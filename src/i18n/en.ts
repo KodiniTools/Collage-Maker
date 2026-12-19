@@ -664,7 +664,7 @@ const en: LocaleMessages = {
       },
       facebookCover: {
         name: 'Facebook Cover',
-        description: 'Optimized for Facebook cover images (820x312)',
+        description: 'Optimized for Facebook cover images (851x315)',
       },
       youtubeThumbnail: {
         name: 'YouTube Thumbnail',
@@ -717,6 +717,18 @@ const en: LocaleMessages = {
       invitation: {
         name: 'Invitation (A6)',
         description: 'Portrait invitation 105x148 mm for printing (1240x1748)',
+      },
+    },
+    placeholderTexts: {
+      voucher: {
+        title: 'Voucher',
+        subtitle: 'for a lovely day',
+        details: 'From … · valid until …',
+      },
+      invitation: {
+        title: 'Invitation',
+        subtitle: 'to my birthday party',
+        details: 'Date · Time · Place',
       },
     },
   },

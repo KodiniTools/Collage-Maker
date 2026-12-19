@@ -9,7 +9,12 @@ interface PredefinedTemplate {
   nameKey: string
   descriptionKey: string
   category: string
-  collageState: { settings: { width: number; height: number }; images: unknown[]; texts: unknown[] }
+  collageState: {
+    settings: { width: number; height: number }
+    images: unknown[]
+    texts: unknown[]
+    placeholderTexts?: { textKey: string; x: number; y: number; fontSize: number }[]
+  }
 }
 
 const { templates } = JSON.parse(
@@ -65,6 +70,7 @@ describe('vorgefertigte Vorlagen (default-templates.json)', () => {
     expect(sizes).toMatchObject({
       'template-instagram-portrait': '1080x1350',
       'template-instagram-portrait-3x4': '1080x1440',
+      'template-facebook-cover': '851x315',
       'template-facebook-post': '1200x630',
       'template-linkedin-banner': '1584x396',
       'template-x-post': '1600x900',
@@ -74,5 +80,25 @@ describe('vorgefertigte Vorlagen (default-templates.json)', () => {
       'template-voucher': '2480x1169',
       'template-invitation': '1240x1748',
     })
+  })
+
+  it('Platzhaltertexte haben DE/EN-Texte und liegen auf der Leinwand', () => {
+    const withPlaceholders = templates.filter((t) => t.collageState.placeholderTexts?.length)
+    expect(withPlaceholders.map((t) => t.id).sort()).toEqual([
+      'template-invitation',
+      'template-voucher',
+    ])
+    for (const t of withPlaceholders) {
+      const { width, height } = t.collageState.settings
+      for (const p of t.collageState.placeholderTexts ?? []) {
+        for (const messages of [de, en]) {
+          expect(typeof lookup(messages, p.textKey), p.textKey).toBe('string')
+        }
+        expect(p.x).toBeGreaterThan(0)
+        expect(p.x).toBeLessThan(width)
+        expect(p.y - p.fontSize / 2).toBeGreaterThan(0)
+        expect(p.y + p.fontSize / 2).toBeLessThan(height)
+      }
+    }
   })
 })

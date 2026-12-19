@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import type { CollageText, TemplateImage } from '@/types'
+import type { TemplatePlaceholderText } from '@/lib/templatePlaceholders'
 
 export interface Template {
   id: string
@@ -22,6 +23,7 @@ export interface Template {
     layout: string
     images: TemplateImage[]
     texts: CollageText[]
+    placeholderTexts?: TemplatePlaceholderText[]
   }
 }
 
