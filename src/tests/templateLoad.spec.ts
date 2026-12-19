@@ -1,7 +1,8 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { setActivePinia, createPinia } from 'pinia'
 import { useCollageStore } from '@/stores/collage'
 import { makeImg } from './helpers/makeImg'
+import { i18n } from '@/i18n'
 
 // Preset-Vorlage ohne eigenen Inhalt (entspricht den vordefinierten Vorlagen)
 function presetTemplate(overrides: Record<string, unknown> = {}) {
@@ -136,5 +137,63 @@ describe('loadFromTemplate – Arbeit ohne Verlust', () => {
 
     expect(collage.images).toHaveLength(1)
     expect(collage.images[0].url).toBe(dataUrl)
+  })
+})
+
+describe('loadFromTemplate – Platzhaltertexte vordefinierter Vorlagen', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+  })
+  afterEach(() => {
+    i18n.global.locale.value = 'de'
+  })
+
+  function voucherPreset() {
+    const base = presetTemplate({ width: 2480, height: 1169 })
+    return {
+      ...base,
+      collageState: {
+        ...base.collageState,
+        placeholderTexts: [
+          {
+            textKey: 'templates.placeholderTexts.voucher.title',
+            x: 1860,
+            y: 380,
+            fontSize: 200,
+            fontFamily: 'Zodiak Bold',
+            color: '#14234b',
+          },
+        ],
+      },
+    }
+  }
+
+  it('fügt übersetzte Texte hinzu und behält Bilder und Texte', () => {
+    const collage = useCollageStore()
+    collage.images.push(makeImg('a', { zIndex: 5 }))
+    collage.addText('Eigener')
+
+    collage.loadFromTemplate(voucherPreset())
+
+    expect(collage.images.map((i) => i.id)).toEqual(['a'])
+    expect(collage.texts.map((t) => t.text)).toEqual(['Eigener', 'Gutschein'])
+    const added = collage.texts[1]
+    expect(added).toMatchObject({ x: 1860, y: 380, fontSize: 200, fontFamily: 'Zodiak Bold' })
+    expect(added.zIndex).toBeGreaterThan(5)
+  })
+
+  it('nutzt die Sprache der Oberfläche', () => {
+    const collage = useCollageStore()
+    i18n.global.locale.value = 'en'
+    collage.loadFromTemplate(voucherPreset())
+    expect(collage.texts.map((t) => t.text)).toEqual(['Voucher'])
+  })
+
+  it('lässt sich mit Undo vollständig zurücknehmen', () => {
+    const collage = useCollageStore()
+    collage.loadFromTemplate(voucherPreset())
+    expect(collage.texts).toHaveLength(1)
+    collage.undo()
+    expect(collage.texts).toHaveLength(0)
   })
 })

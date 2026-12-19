@@ -669,7 +669,7 @@ const de = {
       },
       facebookCover: {
         name: 'Facebook Titelbild',
-        description: 'Optimiert für Facebook Titelbilder (820x312)',
+        description: 'Optimiert für Facebook Titelbilder (851x315)',
       },
       youtubeThumbnail: {
         name: 'YouTube Thumbnail',
@@ -722,6 +722,18 @@ const de = {
       invitation: {
         name: 'Einladung (A6)',
         description: 'Einladung im Hochformat 105x148 mm für den Druck (1240x1748)',
+      },
+    },
+    placeholderTexts: {
+      voucher: {
+        title: 'Gutschein',
+        subtitle: 'für einen schönen Tag',
+        details: 'Von … · gültig bis …',
+      },
+      invitation: {
+        title: 'Einladung',
+        subtitle: 'zu meinem Geburtstag',
+        details: 'Datum · Uhrzeit · Ort',
       },
     },
   },

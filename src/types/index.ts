@@ -1,3 +1,4 @@
+import type { TemplatePlaceholderText } from '@/lib/templatePlaceholders'
 export interface Point {
   x: number
   y: number
@@ -213,4 +214,9 @@ export interface TemplateCollageState {
   layout?: string
   images?: TemplateImage[]
   texts?: CollageText[]
+  /**
+   * Nur vordefinierte Vorlagen: übersetzte Platzhaltertexte, die beim Anwenden
+   * zum vorhandenen Inhalt hinzukommen (ersetzen ihn nicht).
+   */
+  placeholderTexts?: TemplatePlaceholderText[]
 }

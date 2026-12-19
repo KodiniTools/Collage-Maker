@@ -6,6 +6,7 @@
   import { useToastStore } from '@/stores/toast'
   import { TEMPLATE_FALLBACK_IMAGE_PX, TEMPLATE_FALLBACK_JPEG_QUALITY } from '@/config/constants'
   import TemplateCard from './TemplateCard.vue'
+  import { preloadPlaceholderFonts } from '@/lib/templatePlaceholders'
   import type { Template } from '@/stores/templates'
   import {
     UiButton,
@@ -74,7 +75,9 @@
     return all
   })
 
-  function loadTemplate(template: Template) {
+  async function loadTemplate(template: Template) {
+    // Schriften der Platzhaltertexte vorladen, damit sie sofort richtig erscheinen.
+    await preloadPlaceholderFonts(template.collageState.placeholderTexts)
     // Vorlage anwenden, ohne die aktuelle Arbeit zu verwerfen: Presets behalten
     // die hochgeladenen Bilder, und jede Anwendung ist per Toast/Strg+Z
     // rückgängig zu machen. Deshalb kein blockierender Warndialog mehr.
