@@ -204,6 +204,238 @@
       }
     },
     {
+      "id": "template-instagram-portrait",
+      "nameKey": "templates.predefinedTemplates.instagramPortrait.name",
+      "descriptionKey": "templates.predefinedTemplates.instagramPortrait.description",
+      "thumbnail": "",
+      "category": "predefined",
+      "createdAt": 1699564800000,
+      "collageState": {
+        "settings": {
+          "width": 1080,
+          "height": 1350,
+          "backgroundColor": "#ffffff",
+          "backgroundImage": {
+            "url": null,
+            "fit": "cover",
+            "opacity": 1,
+            "brightness": 100,
+            "contrast": 100,
+            "saturation": 100,
+            "blur": 0
+          },
+          "layout": "freestyle",
+          "gridEnabled": false,
+          "gridSize": 20
+        },
+        "images": [],
+        "texts": []
+      }
+    },
+    {
+      "id": "template-instagram-portrait-3x4",
+      "nameKey": "templates.predefinedTemplates.instagramPortrait34.name",
+      "descriptionKey": "templates.predefinedTemplates.instagramPortrait34.description",
+      "thumbnail": "",
+      "category": "predefined",
+      "createdAt": 1699564800000,
+      "collageState": {
+        "settings": {
+          "width": 1080,
+          "height": 1440,
+          "backgroundColor": "#ffffff",
+          "backgroundImage": {
+            "url": null,
+            "fit": "cover",
+            "opacity": 1,
+            "brightness": 100,
+            "contrast": 100,
+            "saturation": 100,
+            "blur": 0
+          },
+          "layout": "freestyle",
+          "gridEnabled": false,
+          "gridSize": 20
+        },
+        "images": [],
+        "texts": []
+      }
+    },
+    {
+      "id": "template-facebook-post",
+      "nameKey": "templates.predefinedTemplates.facebookPost.name",
+      "descriptionKey": "templates.predefinedTemplates.facebookPost.description",
+      "thumbnail": "",
+      "category": "predefined",
+      "createdAt": 1699564800000,
+      "collageState": {
+        "settings": {
+          "width": 1200,
+          "height": 630,
+          "backgroundColor": "#ffffff",
+          "backgroundImage": {
+            "url": null,
+            "fit": "cover",
+            "opacity": 1,
+            "brightness": 100,
+            "contrast": 100,
+            "saturation": 100,
+            "blur": 0
+          },
+          "layout": "freestyle",
+          "gridEnabled": false,
+          "gridSize": 20
+        },
+        "images": [],
+        "texts": []
+      }
+    },
+    {
+      "id": "template-linkedin-banner",
+      "nameKey": "templates.predefinedTemplates.linkedinBanner.name",
+      "descriptionKey": "templates.predefinedTemplates.linkedinBanner.description",
+      "thumbnail": "",
+      "category": "predefined",
+      "createdAt": 1699564800000,
+      "collageState": {
+        "settings": {
+          "width": 1584,
+          "height": 396,
+          "backgroundColor": "#ffffff",
+          "backgroundImage": {
+            "url": null,
+            "fit": "cover",
+            "opacity": 1,
+            "brightness": 100,
+            "contrast": 100,
+            "saturation": 100,
+            "blur": 0
+          },
+          "layout": "freestyle",
+          "gridEnabled": false,
+          "gridSize": 20
+        },
+        "images": [],
+        "texts": []
+      }
+    },
+    {
+      "id": "template-x-post",
+      "nameKey": "templates.predefinedTemplates.xPost.name",
+      "descriptionKey": "templates.predefinedTemplates.xPost.description",
+      "thumbnail": "",
+      "category": "predefined",
+      "createdAt": 1699564800000,
+      "collageState": {
+        "settings": {
+          "width": 1600,
+          "height": 900,
+          "backgroundColor": "#ffffff",
+          "backgroundImage": {
+            "url": null,
+            "fit": "cover",
+            "opacity": 1,
+            "brightness": 100,
+            "contrast": 100,
+            "saturation": 100,
+            "blur": 0
+          },
+          "layout": "freestyle",
+          "gridEnabled": false,
+          "gridSize": 20
+        },
+        "images": [],
+        "texts": []
+      }
+    },
+    {
+      "id": "template-x-header",
+      "nameKey": "templates.predefinedTemplates.xHeader.name",
+      "descriptionKey": "templates.predefinedTemplates.xHeader.description",
+      "thumbnail": "",
+      "category": "predefined",
+      "createdAt": 1699564800000,
+      "collageState": {
+        "settings": {
+          "width": 1500,
+          "height": 500,
+          "backgroundColor": "#ffffff",
+          "backgroundImage": {
+            "url": null,
+            "fit": "cover",
+            "opacity": 1,
+            "brightness": 100,
+            "contrast": 100,
+            "saturation": 100,
+            "blur": 0
+          },
+          "layout": "freestyle",
+          "gridEnabled": false,
+          "gridSize": 20
+        },
+        "images": [],
+        "texts": []
+      }
+    },
+    {
+      "id": "template-pinterest-pin",
+      "nameKey": "templates.predefinedTemplates.pinterestPin.name",
+      "descriptionKey": "templates.predefinedTemplates.pinterestPin.description",
+      "thumbnail": "",
+      "category": "predefined",
+      "createdAt": 1699564800000,
+      "collageState": {
+        "settings": {
+          "width": 1000,
+          "height": 1500,
+          "backgroundColor": "#ffffff",
+          "backgroundImage": {
+            "url": null,
+            "fit": "cover",
+            "opacity": 1,
+            "brightness": 100,
+            "contrast": 100,
+            "saturation": 100,
+            "blur": 0
+          },
+          "layout": "freestyle",
+          "gridEnabled": false,
+          "gridSize": 20
+        },
+        "images": [],
+        "texts": []
+      }
+    },
+    {
+      "id": "template-youtube-banner",
+      "nameKey": "templates.predefinedTemplates.youtubeBanner.name",
+      "descriptionKey": "templates.predefinedTemplates.youtubeBanner.description",
+      "thumbnail": "",
+      "category": "predefined",
+      "createdAt": 1699564800000,
+      "collageState": {
+        "settings": {
+          "width": 2560,
+          "height": 1440,
+          "backgroundColor": "#ffffff",
+          "backgroundImage": {
+            "url": null,
+            "fit": "cover",
+            "opacity": 1,
+            "brightness": 100,
+            "contrast": 100,
+            "saturation": 100,
+            "blur": 0
+          },
+          "layout": "freestyle",
+          "gridEnabled": false,
+          "gridSize": 20
+        },
+        "images": [],
+        "texts": []
+      }
+    },
+    {
       "id": "template-grid-2x2",
       "nameKey": "templates.predefinedTemplates.grid2x2.name",
       "descriptionKey": "templates.predefinedTemplates.grid2x2.description",
@@ -255,6 +487,64 @@
           },
           "layout": "grid-3x3",
           "gridEnabled": true,
+          "gridSize": 20
+        },
+        "images": [],
+        "texts": []
+      }
+    },
+    {
+      "id": "template-voucher",
+      "nameKey": "templates.predefinedTemplates.voucher.name",
+      "descriptionKey": "templates.predefinedTemplates.voucher.description",
+      "thumbnail": "",
+      "category": "predefined",
+      "createdAt": 1699564800000,
+      "collageState": {
+        "settings": {
+          "width": 2480,
+          "height": 1169,
+          "backgroundColor": "#ffffff",
+          "backgroundImage": {
+            "url": null,
+            "fit": "cover",
+            "opacity": 1,
+            "brightness": 100,
+            "contrast": 100,
+            "saturation": 100,
+            "blur": 0
+          },
+          "layout": "freestyle",
+          "gridEnabled": false,
+          "gridSize": 20
+        },
+        "images": [],
+        "texts": []
+      }
+    },
+    {
+      "id": "template-invitation",
+      "nameKey": "templates.predefinedTemplates.invitation.name",
+      "descriptionKey": "templates.predefinedTemplates.invitation.description",
+      "thumbnail": "",
+      "category": "predefined",
+      "createdAt": 1699564800000,
+      "collageState": {
+        "settings": {
+          "width": 1240,
+          "height": 1748,
+          "backgroundColor": "#ffffff",
+          "backgroundImage": {
+            "url": null,
+            "fit": "cover",
+            "opacity": 1,
+            "brightness": 100,
+            "contrast": 100,
+            "saturation": 100,
+            "blur": 0
+          },
+          "layout": "freestyle",
+          "gridEnabled": false,
           "gridSize": 20
         },
         "images": [],

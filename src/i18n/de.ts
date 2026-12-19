@@ -675,6 +675,38 @@ const de = {
         name: 'YouTube Thumbnail',
         description: 'Optimiert für YouTube Thumbnails (1280x720)',
       },
+      instagramPortrait: {
+        name: 'Instagram Hochformat (4:5)',
+        description: 'Instagram-Beiträge im Hochformat (1080x1350)',
+      },
+      instagramPortrait34: {
+        name: 'Instagram Hochformat (3:4)',
+        description: 'Instagram-Beiträge im Format 3:4 (1080x1440)',
+      },
+      facebookPost: {
+        name: 'Facebook Beitrag (Querformat)',
+        description: 'Facebook-Beiträge und Link-Vorschaubilder (1200x630)',
+      },
+      linkedinBanner: {
+        name: 'LinkedIn Profilbanner',
+        description: 'Hintergrundbild für LinkedIn-Profile (1584x396)',
+      },
+      xPost: {
+        name: 'X Beitrag (Querformat)',
+        description: 'Bilder für Beiträge auf X (1600x900)',
+      },
+      xHeader: {
+        name: 'X Header',
+        description: 'Titelbild für Profile auf X (1500x500)',
+      },
+      pinterestPin: {
+        name: 'Pinterest Pin',
+        description: 'Hochformat für Pinterest-Pins (1000x1500)',
+      },
+      youtubeBanner: {
+        name: 'YouTube Kanalbanner',
+        description: 'Banner für YouTube-Kanäle (2560x1440)',
+      },
       grid2x2: {
         name: '2x2 Raster',
         description: 'Einfaches 2x2 Bildergitter',
@@ -682,6 +714,14 @@ const de = {
       grid3x3: {
         name: '3x3 Raster',
         description: '3x3 Bildergitter für viele Bilder',
+      },
+      voucher: {
+        name: 'Gutschein (DIN lang)',
+        description: 'Gutschein im Querformat 210x99 mm für den Druck (2480x1169)',
+      },
+      invitation: {
+        name: 'Einladung (A6)',
+        description: 'Einladung im Hochformat 105x148 mm für den Druck (1240x1748)',
       },
     },
   },
