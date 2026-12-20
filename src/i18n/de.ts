@@ -62,8 +62,8 @@ const de = {
   landing: {
     hero: {
       lede: 'Deine Fotos. Eine Collage.',
-      collageAlt: 'Reisecollage aus sechs Motiven mit Alpen, Strand und Stadtansichten',
-      demo: 'Fotocollage im Einsatz',
+      videoLabel:
+        'Kurzes Video: Fotos in den Editor ziehen, Layout und Effekt wählen, Text ergänzen und die Collage herunterladen',
       title: 'Fotocollage erstellen – direkt im Browser, kostenlos und ohne Anmeldung',
       titleLead: 'Fotocollage erstellen –',
       titleAccent: 'direkt im Browser, kostenlos und ohne Anmeldung',

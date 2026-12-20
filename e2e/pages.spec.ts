@@ -72,22 +72,20 @@ test('fehlender Seiten-Chunk (nach Deploy) lädt die Zielseite einmal neu', asyn
 })
 
 for (const locale of ['de', 'en'] as const) {
-  test(`Startseite · ${locale} · 390 px: sechs Bilder geladen, kein horizontales Scrollen`, async ({
+  test(`Startseite · ${locale} · 390 px: Video geladen, kein horizontales Scrollen`, async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await prepare(page, locale)
     await page.goto('./')
 
-    const images = page.locator('.collage-hero-tiles img')
-    await expect(images).toHaveCount(6)
-    await expect
-      .poll(() =>
-        images.evaluateAll((list) =>
-          list.every((img) => (img as HTMLImageElement).naturalWidth > 0)
-        )
-      )
-      .toBe(true)
+    const video = page.locator('.collage-hero video')
+    await expect(video).toHaveAttribute('src', new RegExp(`hero-${locale}.*\\.mp4$`))
+    // Kein videoWidth: Playwrights Chromium bringt kein H.264 mit.
+    for (const name of ['src', 'poster']) {
+      const url = new URL((await video.getAttribute(name)) ?? '', page.url())
+      expect((await page.request.get(url.href)).ok()).toBe(true)
+    }
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth
     )
