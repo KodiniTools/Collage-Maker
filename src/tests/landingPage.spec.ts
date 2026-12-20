@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { nextTick } from 'vue'
 import { createPinia } from 'pinia'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { i18n } from '@/i18n'
@@ -19,24 +20,24 @@ async function mountLanding() {
 }
 
 describe('LandingPage (Design-Umbau Etappe 1)', () => {
-  it('zeigt die Collage mit sechs WebP-Bildern und einem Alternativtext', async () => {
+  it('zeigt im Einstieg das stumme Video in Schleife mit Poster und Beschreibung', async () => {
     const wrapper = await mountLanding()
-    const images = wrapper.findAll('.collage-hero-tiles img')
-    expect(images).toHaveLength(6)
-    for (const img of images) expect(img.attributes('src')).toMatch(/\.webp$/)
-    expect(wrapper.find('.collage-hero-art').attributes('role')).toBe('img')
-    expect(wrapper.find('.collage-hero-art').attributes('aria-label')).toBeTruthy()
+    const video = wrapper.find('.collage-hero video')
+    expect(video.attributes('src')).toMatch(/hero-de.*\.mp4$/)
+    expect(video.attributes('poster')).toMatch(/hero-de-poster.*\.webp$/)
+    expect(video.attributes()).toHaveProperty('loop')
+    expect(video.attributes()).toHaveProperty('autoplay')
+    expect((video.element as HTMLVideoElement).muted).toBe(true)
+    expect(video.attributes('aria-label')).toBeTruthy()
+    expect(wrapper.findAll('video')).toHaveLength(1)
   })
 
-  it('setzt das Demovideo unter die Einstiegskarten', async () => {
+  it('wechselt mit der Sprache zum englischen Video', async () => {
     const wrapper = await mountLanding()
-    const html = wrapper.html()
-    const cards = html.indexOf('collage-feature-cards')
-    const demo = html.indexOf('collage-demo')
-    expect(cards).toBeGreaterThan(-1)
-    expect(demo).toBeGreaterThan(cards)
-    expect(wrapper.find('.collage-hero video').exists()).toBe(false)
-    expect(wrapper.find('.collage-demo video').attributes('src')).toBe('/videos/collage-maker.webm')
+    i18n.global.locale.value = 'en'
+    await nextTick()
+    expect(wrapper.find('.collage-hero video').attributes('src')).toMatch(/hero-en.*\.mp4$/)
+    i18n.global.locale.value = 'de'
   })
 
   it('teilt den Titel in Gold- und Blauteil, ohne den Text zu ändern', async () => {

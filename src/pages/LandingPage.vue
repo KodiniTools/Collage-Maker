@@ -1,24 +1,29 @@
 <script setup lang="ts">
+  import { computed } from 'vue'
   import { useI18n } from 'vue-i18n'
   import { RouterLink } from 'vue-router'
   import { UiButton } from '@/components/ui'
   import CollageHeader from '@/components/CollageHeader.vue'
   import './landing.css'
 
-  import travel1 from '@/assets/collage/travel-1.webp'
-  import travel2 from '@/assets/collage/travel-2.webp'
-  import travel3 from '@/assets/collage/travel-3.webp'
-  import travel4 from '@/assets/collage/travel-4.webp'
-  import travel5 from '@/assets/collage/travel-5.webp'
-  import travel6 from '@/assets/collage/travel-6.webp'
+  import heroVideoDe from '@/assets/video/hero-de.mp4'
+  import heroVideoEn from '@/assets/video/hero-en.mp4'
+  import heroPosterDe from '@/assets/video/hero-de-poster.webp'
+  import heroPosterEn from '@/assets/video/hero-en-poster.webp'
 
-  const { t } = useI18n()
-  const heroPhotos = [travel1, travel2, travel3, travel4, travel5, travel6]
+  const { t, locale } = useI18n()
+
+  // Die Einblendungen sind ins Video gerendert, deshalb je Sprache eine Datei.
+  const heroVideo = computed(() =>
+    locale.value === 'en'
+      ? { src: heroVideoEn, poster: heroPosterEn }
+      : { src: heroVideoDe, poster: heroPosterDe }
+  )
+
+  // Bei „Bewegung reduzieren“ bleibt das Standbild stehen; abspielen lässt es sich von Hand.
+  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
 
   const heroFeatures = ['layouts', 'editing', 'privacy']
-
-  // Served from the site root (/var/www/kodinitools.com/videos/), not the app base.
-  const heroVideoSrc = '/videos/collage-maker.webm'
 
   const allFeatures = [
     'layouts',
@@ -76,18 +81,22 @@
             </UiButton>
           </div>
 
-          <div class="collage-hero-art" role="img" :aria-label="t('landing.hero.collageAlt')">
-            <div class="collage-hero-tiles" aria-hidden="true">
-              <img
-                v-for="photo in heroPhotos"
-                :key="photo"
-                :src="photo"
-                alt=""
-                width="512"
-                height="512"
-                decoding="async"
-              />
-            </div>
+          <div class="collage-hero-art">
+            <video
+              :key="heroVideo.src"
+              class="collage-hero-video"
+              :src="heroVideo.src"
+              :poster="heroVideo.poster"
+              :autoplay="!reducedMotion"
+              :controls="reducedMotion"
+              loop
+              muted
+              playsinline
+              preload="metadata"
+              width="1280"
+              height="800"
+              :aria-label="t('landing.hero.videoLabel')"
+            ></video>
           </div>
         </div>
 
@@ -108,19 +117,6 @@
             </p>
           </div>
         </div>
-      </section>
-
-      <section class="collage-demo collage-shell" :aria-label="t('landing.hero.demo')">
-        <h2>{{ t('landing.hero.demo') }}</h2>
-        <video
-          class="w-full rounded-lg border border-line"
-          :src="heroVideoSrc"
-          autoplay
-          muted
-          playsinline
-          preload="auto"
-          :aria-label="t('landing.hero.title')"
-        ></video>
       </section>
 
       <!-- All Features Section -->

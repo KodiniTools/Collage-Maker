@@ -59,8 +59,8 @@ const en: LocaleMessages = {
   landing: {
     hero: {
       lede: 'Your photos. One collage.',
-      collageAlt: 'A six-photo travel collage with Alpine, beach and city views',
-      demo: 'Collage Maker in action',
+      videoLabel:
+        'Short video: drag photos into the editor, pick a layout and an effect, add text and download the collage',
       title: 'Photo Collage Maker – Free Online',
       titleLead: 'Photo Collage Maker –',
       titleAccent: 'Free Online',
