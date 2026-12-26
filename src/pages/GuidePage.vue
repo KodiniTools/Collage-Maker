@@ -8,6 +8,11 @@
 
   const isDE = computed(() => locale.value === 'de')
 
+  // youtube-nocookie: keine YouTube-Cookies vor dem Abspielen.
+  // credentialless: nötig, weil der Server Cross-Origin-Embedder-Policy: require-corp sendet
+  // (sonst blockiert der Browser das YouTube-iframe; Firefox/Safari kennen das Attribut nicht).
+  const videoSrc = 'https://www.youtube-nocookie.com/embed/xKDnjQCnBz0'
+
   interface Section {
     id: string
     title: string
@@ -199,6 +204,7 @@
             'Alle Funktionen, Tipps und Tricks – von der ersten Bild-Upload bis zum professionellen Export. Kostenlos, ohne Anmeldung, 100% im Browser.',
           cta: 'Collage erstellen',
           toc: 'Inhalt',
+          video: 'Videoanleitung zur Fotocollage',
         }
       : {
           tag: 'Guide',
@@ -207,6 +213,7 @@
             'All features, tips and tricks – from your first image upload to a professional export. Free, no sign-up required, 100% in the browser.',
           cta: 'Create Collage',
           toc: 'Contents',
+          video: 'Photo collage video guide',
         }
   )
 </script>
@@ -250,6 +257,30 @@
               ></a>
             </li>
           </ol>
+        </div>
+      </section>
+
+      <!-- Video -->
+      <section class="guide-video container mx-auto px-4 pb-12 max-w-3xl">
+        <div class="aspect-video overflow-hidden rounded-lg border border-line bg-surface-1">
+          <iframe
+            class="w-full h-full"
+            :src="videoSrc"
+            :title="hero.video"
+            loading="lazy"
+            credentialless
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="
+              accelerometer;
+              autoplay;
+              clipboard-write;
+              encrypted-media;
+              gyroscope;
+              picture-in-picture;
+              web-share;
+            "
+            allowfullscreen
+          ></iframe>
         </div>
       </section>
 
